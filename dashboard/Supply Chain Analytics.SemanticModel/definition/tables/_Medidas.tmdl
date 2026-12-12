@@ -870,6 +870,287 @@ table _Medidas
 		displayFolder: 04 - Delivery & Lead Time
 		lineageTag: 20400b04-96b8-4f95-bd58-4edd3373fb4f
 
+	measure 'Spend Period' =
+			
+			VAR Cutoff = [Analysis Date]
+			RETURN
+			    CALCULATE(
+			        [Total Spend],
+			        KEEPFILTERS(
+			            dCalendario[Data] <= Cutoff
+			        )
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 6f794a8a-7ab9-4cd6-8bb1-2b6b109f3222
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Spend PM' =
+			
+			VAR Cutoff = [Analysis Date]
+			RETURN
+			    IF(
+			        MIN(dCalendario[Data]) <= Cutoff,
+			        CALCULATE(
+			            [Total Spend],
+			            DATEADD(
+			                dCalendario[Data],
+			                -1,
+			                MONTH
+			            )
+			        )
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 05 - Time Intelligence
+		lineageTag: c92974d9-dc91-4104-96e1-3ff44ec26e2f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Spend MoM' =
+			
+			VAR CurrentSpend = [Spend Period]
+			VAR PreviousSpend = [Spend PM]
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentSpend) &&
+			        NOT ISBLANK(PreviousSpend),
+			        CurrentSpend - PreviousSpend
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 6d0acce0-2d9f-4b6e-8dce-e77aef319b89
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Spend MoM %' =
+			
+			DIVIDE(
+			    [Spend MoM],
+			    [Spend PM]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 6e800226-a3a4-4863-9b54-7c70e592f592
+
+	measure 'Spend LY' =
+			
+			VAR Cutoff = [Analysis Date]
+			VAR CurrentDates =
+			    FILTER(
+			        VALUES(dCalendario[Data]),
+			        dCalendario[Data] <= Cutoff
+			    )
+			RETURN
+			    IF(
+			        NOT ISEMPTY(CurrentDates),
+			        CALCULATE(
+			            [Total Spend],
+			            REMOVEFILTERS(dCalendario),
+			            SAMEPERIODLASTYEAR(CurrentDates)
+			        )
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 996c5d15-e0db-43f4-8cd3-636a2e58daea
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Spend YoY' =
+			
+			VAR CurrentSpend = [Spend Period]
+			VAR PreviousSpend = [Spend LY]
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentSpend) &&
+			        NOT ISBLANK(PreviousSpend),
+			        CurrentSpend - PreviousSpend
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 05 - Time Intelligence
+		lineageTag: acf0e789-5515-46d5-a213-db1d3635faad
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Spend YoY %' =
+			
+			DIVIDE(
+			    [Spend YoY],
+			    [Spend LY]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 4da4246f-7ad3-469a-94cf-eb5e6eb28df9
+
+	measure 'Spend YTD' =
+			
+			VAR Cutoff = [Analysis Date]
+			VAR EndDate =
+			    MIN(
+			        MAX(dCalendario[Data]),
+			        Cutoff
+			    )
+			VAR StartDate =
+			    DATE(YEAR(EndDate), 1, 1)
+			RETURN
+			    IF(
+			        MIN(dCalendario[Data]) <= Cutoff,
+			        CALCULATE(
+			            [Total Spend],
+			            REMOVEFILTERS(dCalendario),
+			            DATESBETWEEN(
+			                dCalendario[Data],
+			                StartDate,
+			                EndDate
+			            )
+			        )
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 05 - Time Intelligence
+		lineageTag: fcea2a77-45ae-47b3-8bba-a4f4bf3614db
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Spend YTD LY' =
+			
+			VAR Cutoff = [Analysis Date]
+			VAR EndDate =
+			    MIN(
+			        MAX(dCalendario[Data]),
+			        Cutoff
+			    )
+			VAR EndDateLY =
+			    EDATE(EndDate, -12)
+			VAR StartDateLY =
+			    DATE(YEAR(EndDateLY), 1, 1)
+			RETURN
+			    IF(
+			        MIN(dCalendario[Data]) <= Cutoff,
+			        CALCULATE(
+			            [Total Spend],
+			            REMOVEFILTERS(dCalendario),
+			            DATESBETWEEN(
+			                dCalendario[Data],
+			                StartDateLY,
+			                EndDateLY
+			            )
+			        )
+			    )
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 38c8c0f2-9d68-4831-9c76-110096858498
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Spend YTD Growth %' =
+			
+			VAR CurrentYTD = [Spend YTD]
+			VAR PreviousYTD = [Spend YTD LY]
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentYTD) &&
+			        NOT ISBLANK(PreviousYTD),
+			        DIVIDE(
+			            CurrentYTD - PreviousYTD,
+			            PreviousYTD
+			        )
+			    )
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 988c295a-c3e6-42de-83ee-24c026eb4bfc
+
+	measure 'Spend Rolling 3M' =
+			
+			VAR Cutoff = [Analysis Date]
+			VAR EndDate =
+			    MIN(
+			        MAX(dCalendario[Data]),
+			        Cutoff
+			    )
+			VAR StartDate =
+			    EOMONTH(EndDate, -3) + 1
+			RETURN
+			    IF(
+			        MIN(dCalendario[Data]) <= Cutoff &&
+			        StartDate >= DATE(2025, 1, 1),
+			        CALCULATE(
+			            [Total Spend],
+			            REMOVEFILTERS(dCalendario),
+			            DATESBETWEEN(
+			                dCalendario[Data],
+			                StartDate,
+			                EndDate
+			            )
+			        )
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 8002d3cc-78bd-4bd7-a175-d3d70c179ade
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Spend Moving Average 3M' =
+			
+			DIVIDE(
+			    [Spend Rolling 3M],
+			    3
+			)
+		displayFolder: 05 - Time Intelligence
+		lineageTag: f3ff9769-4193-4244-b7dc-819b228721dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Savings YTD' =
+			
+			VAR Cutoff = [Analysis Date]
+			VAR EndDate =
+			    MIN(
+			        MAX(dCalendario[Data]),
+			        Cutoff
+			    )
+			RETURN
+			    IF(
+			        MIN(dCalendario[Data]) <= Cutoff,
+			        CALCULATE(
+			            [Savings],
+			            REMOVEFILTERS(dCalendario),
+			            DATESBETWEEN(
+			                dCalendario[Data],
+			                DATE(YEAR(EndDate), 1, 1),
+			                EndDate
+			            )
+			        )
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 9bb3714a-f309-4907-a7b5-74533bc722c0
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Purchase Orders YTD' =
+			
+			VAR Cutoff = [Analysis Date]
+			VAR EndDate =
+			    MIN(
+			        MAX(dCalendario[Data]),
+			        Cutoff
+			    )
+			RETURN
+			    IF(
+			        MIN(dCalendario[Data]) <= Cutoff,
+			        CALCULATE(
+			            [Purchase Orders],
+			            REMOVEFILTERS(dCalendario),
+			            DATESBETWEEN(
+			                dCalendario[Data],
+			                DATE(YEAR(EndDate), 1, 1),
+			                EndDate
+			            )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 05 - Time Intelligence
+		lineageTag: f82abb97-0b2f-4350-b0b8-99e63ceca399
+
 	column Auxiliar
 		isHidden
 		formatString: 0

@@ -44,6 +44,7 @@ table dCalendario
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [MesAbrev]
+		sortByColumn: MesNumero
 
 		annotation SummarizationSetBy = Automatic
 
@@ -52,6 +53,7 @@ table dCalendario
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [AnoMes]
+		sortByColumn: AnoMesOrdem
 
 		annotation SummarizationSetBy = Automatic
 
