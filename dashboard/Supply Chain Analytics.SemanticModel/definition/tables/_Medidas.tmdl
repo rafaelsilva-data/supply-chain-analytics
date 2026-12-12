@@ -145,6 +145,110 @@ table _Medidas
 		displayFolder: 00 - Data Quality
 		lineageTag: 70e1da00-c477-43d0-be3a-cb4b172f946f
 
+	measure 'Total Spend' =
+			
+			CALCULATE(
+			    SUM(fCompras[ValorPedido]),
+			    KEEPFILTERS(
+			        fCompras[Status] IN {"Entregue", "Aberto"}
+			    )
+			)
+		displayFolder: 01 - Financial Performance
+		lineageTag: e2b20316-6345-47db-85fe-6935881850cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delivered Spend' =
+			
+			CALCULATE(
+			    SUM(fCompras[ValorPedido]),
+			    KEEPFILTERS(fCompras[Status] = "Entregue")
+			)
+		displayFolder: 01 - Financial Performance
+		lineageTag: 32001660-5663-4f11-86ec-b5e61a9be160
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Open Spend' =
+			
+			CALCULATE(
+			    SUM(fCompras[ValorPedido]),
+			    KEEPFILTERS(fCompras[Status] = "Aberto")
+			)
+		displayFolder: 01 - Financial Performance
+		lineageTag: 445c052c-6f19-40bf-8130-1376c06f6f21
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cancelled Spend' =
+			
+			CALCULATE(
+			    SUM(fCompras[ValorPedido]),
+			    KEEPFILTERS(fCompras[Status] = "Cancelado")
+			)
+		displayFolder: 01 - Financial Performance
+		lineageTag: 9359eee6-bea3-41a0-9b59-06fee7736de7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Purchase Orders' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(fCompras[PedidoID]),
+			    KEEPFILTERS(
+			        fCompras[Status] IN {"Entregue", "Aberto"}
+			    )
+			)
+		formatString: 0
+		displayFolder: 02 - Procurement
+		lineageTag: 002df047-6f35-4e4e-8505-17be1aab70ca
+
+	measure 'Average Ticket' =
+			
+			DIVIDE(
+			    [Total Spend],
+			    [Purchase Orders]
+			)
+		displayFolder: 01 - Financial Performance
+		lineageTag: 4bb383ab-bf73-4b98-9804-59238de3c597
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reference Spend' =
+			
+			CALCULATE(
+			    SUMX(
+			        fCompras,
+			        fCompras[Quantidade] *
+			        RELATED(dItem[PrecoReferencia])
+			    ),
+			    KEEPFILTERS(
+			        fCompras[Status] IN {"Entregue", "Aberto"}
+			    )
+			)
+		displayFolder: 01 - Financial Performance
+		lineageTag: fbf078a2-fe34-4b95-9e23-f100045a0d45
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Savings =
+			
+			[Reference Spend] - [Total Spend]
+		displayFolder: 01 - Financial Performance
+		lineageTag: ed8fde2c-60cf-4310-b964-945f6364562d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Savings %' =
+			
+			DIVIDE(
+			    [Savings],
+			    [Reference Spend]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 01 - Financial Performance
+		lineageTag: 6b7e00f8-d224-4b27-980f-39299670e78d
+
 	column Auxiliar
 		isHidden
 		formatString: 0
