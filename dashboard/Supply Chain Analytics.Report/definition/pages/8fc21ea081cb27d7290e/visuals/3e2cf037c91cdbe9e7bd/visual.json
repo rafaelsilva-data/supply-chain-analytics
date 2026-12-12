@@ -201,6 +201,20 @@
           "selector": {
             "metadata": "_Medidas.Purchase Orders"
           }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Delivered Orders"
+          }
         }
       ]
     },

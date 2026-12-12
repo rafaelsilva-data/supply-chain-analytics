@@ -277,7 +277,7 @@ table _Medidas
 			    ),
 			    0
 			)
-		formatString: 0
+		formatString: #,0
 		displayFolder: 02 - Procurement
 		lineageTag: 953077b8-63b7-47be-a0a9-c6f50e3cb76a
 
@@ -421,6 +421,252 @@ table _Medidas
 		formatString: 0.00%;-0.00%;0.00%
 		displayFolder: 02 - Procurement
 		lineageTag: a48b876d-cc04-421a-8acf-5293318bfe13
+
+	measure 'Active Suppliers' =
+			
+			COALESCE(
+			    CALCULATE(
+			        DISTINCTCOUNT(fCompras[FornecedorID]),
+			        KEEPFILTERS(
+			            fCompras[Status] IN {"Entregue", "Aberto"}
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 03 - Supplier Performance
+		lineageTag: b102504d-fdff-4b8e-bd61-1eeea74110ba
+
+	measure 'Supplier Activity Rate' =
+			
+			DIVIDE(
+			    [Active Suppliers],
+			    [Total Suppliers]
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		displayFolder: 03 - Supplier Performance
+		lineageTag: ed4ca97a-5099-4d2d-9649-d0c18d00b044
+
+	measure 'Average Spend per Supplier' =
+			
+			DIVIDE(
+			    [Total Spend],
+			    [Active Suppliers]
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 03 - Supplier Performance
+		lineageTag: 51b28dfc-dbf0-48e9-a571-be5a23de03d4
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Selected Supplier Spend' =
+			
+			CALCULATE(
+			    [Total Spend],
+			    ALLSELECTED(dFornecedor)
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 03 - Supplier Performance
+		lineageTag: b7794b9e-a236-42f8-ae67-1261177e15e1
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Supplier Spend %' =
+			
+			DIVIDE(
+			    [Total Spend],
+			    [Selected Supplier Spend]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03 - Supplier Performance
+		lineageTag: 0b82ac9d-7184-433e-8476-4669a9d4a046
+
+	measure 'Supplier Spend Rank' =
+			
+			VAR CurrentSpend =
+			    [Total Spend]
+			
+			VAR SupplierBase =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES(dFornecedor[FornecedorID]),
+			            "@Spend", [Total Spend]
+			        ),
+			        ALLSELECTED(dFornecedor)
+			    )
+			
+			VAR ActiveBase =
+			    FILTER(
+			        SupplierBase,
+			        [@Spend] > 0
+			    )
+			
+			RETURN
+			    IF(
+			        HASONEVALUE(dFornecedor[FornecedorID]) &&
+			        CurrentSpend > 0,
+			        RANKX(
+			            ActiveBase,
+			            [@Spend],
+			            CurrentSpend,
+			            DESC,
+			            DENSE
+			        )
+			    )
+		formatString: 0
+		displayFolder: 03 - Supplier Performance
+		lineageTag: 2b3e7a18-a3a6-403d-880c-8dd649934f75
+
+	measure 'Top 5 Supplier Spend' =
+			
+			VAR SupplierBase =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES(dFornecedor[FornecedorID]),
+			            "@Spend", [Total Spend]
+			        ),
+			        ALLSELECTED(dFornecedor)
+			    )
+			
+			VAR TopSuppliers =
+			    TOPN(
+			        5,
+			        FILTER(SupplierBase, [@Spend] > 0),
+			        [@Spend], DESC,
+			        dFornecedor[FornecedorID], ASC
+			    )
+			
+			RETURN
+			    SUMX(
+			        TopSuppliers,
+			        [@Spend]
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 03 - Supplier Performance
+		lineageTag: 8dd7ea3c-e3cf-4b38-9c8b-29f9783f5a76
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Top 5 Supplier Concentration' =
+			
+			DIVIDE(
+			    [Top 5 Supplier Spend],
+			    [Selected Supplier Spend]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03 - Supplier Performance
+		lineageTag: 1ae5a95c-14bf-4e35-a323-3964a7ba9b85
+
+	measure 'Top 10 Supplier Spend' =
+			
+			VAR SupplierBase =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES(dFornecedor[FornecedorID]),
+			            "@Spend", [Total Spend]
+			        ),
+			        ALLSELECTED(dFornecedor)
+			    )
+			
+			VAR TopSuppliers =
+			    TOPN(
+			        10,
+			        FILTER(SupplierBase, [@Spend] > 0),
+			        [@Spend], DESC,
+			        dFornecedor[FornecedorID], ASC
+			    )
+			
+			RETURN
+			    SUMX(
+			        TopSuppliers,
+			        [@Spend]
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 03 - Supplier Performance
+		lineageTag: ca7d15f2-6b05-4f16-9c67-951941804a7e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Top 10 Supplier Concentration' =
+			
+			DIVIDE(
+			    [Top 10 Supplier Spend],
+			    [Selected Supplier Spend]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03 - Supplier Performance
+		lineageTag: d391811d-b31b-4256-b471-c603f73d261e
+
+	measure 'Cumulative Supplier Spend' =
+			
+			VAR CurrentSpend =
+			    [Total Spend]
+			
+			VAR CurrentSupplier =
+			    SELECTEDVALUE(dFornecedor[FornecedorID])
+			
+			VAR SupplierBase =
+			    CALCULATETABLE(
+			        ADDCOLUMNS(
+			            VALUES(dFornecedor[FornecedorID]),
+			            "@Spend", [Total Spend]
+			        ),
+			        ALLSELECTED(dFornecedor)
+			    )
+			
+			RETURN
+			    IF(
+			        HASONEVALUE(dFornecedor[FornecedorID]) &&
+			        CurrentSpend > 0,
+			        SUMX(
+			            FILTER(
+			                SupplierBase,
+			                [@Spend] > CurrentSpend ||
+			                (
+			                    [@Spend] = CurrentSpend &&
+			                    dFornecedor[FornecedorID] <= CurrentSupplier
+			                )
+			            ),
+			            [@Spend]
+			        )
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 03 - Supplier Performance
+		lineageTag: d039a2db-31f6-428c-9380-e5b013086a2f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Cumulative Supplier Spend %' =
+			
+			DIVIDE(
+			    [Cumulative Supplier Spend],
+			    [Selected Supplier Spend]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 03 - Supplier Performance
+		lineageTag: c3bf0b9c-0253-4ed7-abec-dd1c5aac35a9
+
+	measure 'Supplier ABC Class' =
+			
+			VAR CumulativeBefore =
+			    DIVIDE(
+			        [Cumulative Supplier Spend] - [Total Spend],
+			        [Selected Supplier Spend]
+			    )
+			
+			RETURN
+			    IF(
+			        HASONEVALUE(dFornecedor[FornecedorID]) &&
+			        [Total Spend] > 0,
+			        SWITCH(
+			            TRUE(),
+			            CumulativeBefore < 0.80, "A",
+			            CumulativeBefore < 0.95, "B",
+			            "C"
+			        )
+			    )
+		displayFolder: 03 - Supplier Performance
+		lineageTag: 0fceb929-591d-4b5c-bb96-8007ebfe91f3
 
 	column Auxiliar
 		isHidden
