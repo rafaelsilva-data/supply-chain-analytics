@@ -668,6 +668,208 @@ table _Medidas
 		displayFolder: 03 - Supplier Performance
 		lineageTag: 0fceb929-591d-4b5c-bb96-8007ebfe91f3
 
+	measure 'Eligible Deliveries' =
+			
+			COALESCE(
+			    CALCULATE(
+			        DISTINCTCOUNT(fCompras[PedidoID]),
+			        KEEPFILTERS(fCompras[Status] = "Entregue"),
+			        KEEPFILTERS(
+			            FILTER(
+			                fCompras,
+			                NOT ISBLANK(fCompras[DataPedido]) &&
+			                NOT ISBLANK(fCompras[DataEntrega]) &&
+			                NOT ISBLANK(fCompras[DataPrevista]) &&
+			                fCompras[DataEntrega] >= fCompras[DataPedido] &&
+			                fCompras[DataPrevista] >= fCompras[DataPedido]
+			            )
+			        )
+			    ),
+			    0
+			)
+		formatString: #,0
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: fa50137c-b5c8-444c-82d0-6986e862f439
+
+	measure 'Invalid Delivery Dates' =
+			
+			[Delivered Orders] - [Eligible Deliveries]
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: faa8c63b-ea27-4f38-bed9-d2349549e9d6
+
+	measure 'Average Lead Time' =
+			
+			CALCULATE(
+			    AVERAGEX(
+			        FILTER(
+			            fCompras,
+			            NOT ISBLANK(fCompras[DataPedido]) &&
+			            NOT ISBLANK(fCompras[DataEntrega]) &&
+			            fCompras[DataEntrega] >= fCompras[DataPedido]
+			        ),
+			        DATEDIFF(
+			            fCompras[DataPedido],
+			            fCompras[DataEntrega],
+			            DAY
+			        )
+			    ),
+			    KEEPFILTERS(fCompras[Status] = "Entregue")
+			)
+		formatString: 0.00
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: c9c7ea99-111f-4068-83ae-eb54e2e5e3aa
+
+	measure 'Average Planned Lead Time' =
+			
+			CALCULATE(
+			    AVERAGEX(
+			        FILTER(
+			            fCompras,
+			            NOT ISBLANK(fCompras[DataPedido]) &&
+			            NOT ISBLANK(fCompras[DataEntrega]) &&
+			            NOT ISBLANK(fCompras[DataPrevista]) &&
+			            fCompras[DataEntrega] >= fCompras[DataPedido] &&
+			            fCompras[DataPrevista] >= fCompras[DataPedido]
+			        ),
+			        DATEDIFF(
+			            fCompras[DataPedido],
+			            fCompras[DataPrevista],
+			            DAY
+			        )
+			    ),
+			    KEEPFILTERS(fCompras[Status] = "Entregue")
+			)
+		formatString: 0.00
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: cdbfc29c-1296-4da8-a6a2-24a471442cc7
+
+	measure 'Average Lead Time Variance' =
+			
+			CALCULATE(
+			    AVERAGEX(
+			        FILTER(
+			            fCompras,
+			            NOT ISBLANK(fCompras[DataPedido]) &&
+			            NOT ISBLANK(fCompras[DataEntrega]) &&
+			            NOT ISBLANK(fCompras[DataPrevista]) &&
+			            fCompras[DataEntrega] >= fCompras[DataPedido] &&
+			            fCompras[DataPrevista] >= fCompras[DataPedido]
+			        ),
+			        DATEDIFF(
+			            fCompras[DataPrevista],
+			            fCompras[DataEntrega],
+			            DAY
+			        )
+			    ),
+			    KEEPFILTERS(fCompras[Status] = "Entregue")
+			)
+		formatString: 0.00
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: 2a88cd43-0504-499c-ac7b-7d5446e781c9
+
+	measure 'On-Time Orders' =
+			
+			COALESCE(
+			    CALCULATE(
+			        [Eligible Deliveries],
+			        KEEPFILTERS(
+			            fCompras[DataEntrega] <= fCompras[DataPrevista]
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: 5a45e9c4-58f0-46a3-b96c-c98ede9ab760
+
+	measure 'Late Orders' =
+			
+			COALESCE(
+			    CALCULATE(
+			        [Eligible Deliveries],
+			        KEEPFILTERS(
+			            fCompras[DataEntrega] > fCompras[DataPrevista]
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: c5e30713-7f60-4462-838c-82b7830ab5b6
+
+	measure 'Early Orders' =
+			
+			COALESCE(
+			    CALCULATE(
+			        [Eligible Deliveries],
+			        KEEPFILTERS(
+			            fCompras[DataEntrega] < fCompras[DataPrevista]
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: 5996f541-cafa-4fcf-b0a0-cb77fb8eb1b5
+
+	measure 'On-Time Delivery %' =
+			
+			DIVIDE(
+			    [On-Time Orders],
+			    [Eligible Deliveries]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: 573ec651-6a11-4f33-ba37-e501b202f9d5
+
+	measure 'Late Delivery %' =
+			
+			DIVIDE(
+			    [Late Orders],
+			    [Eligible Deliveries]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: 0ba25897-4b29-40c4-86e3-b12761d608ca
+
+	measure 'Average Delay Days' =
+			
+			CALCULATE(
+			    AVERAGEX(
+			        FILTER(
+			            fCompras,
+			            NOT ISBLANK(fCompras[DataPedido]) &&
+			            NOT ISBLANK(fCompras[DataEntrega]) &&
+			            NOT ISBLANK(fCompras[DataPrevista]) &&
+			            fCompras[DataPrevista] >= fCompras[DataPedido] &&
+			            fCompras[DataEntrega] > fCompras[DataPrevista]
+			        ),
+			        DATEDIFF(
+			            fCompras[DataPrevista],
+			            fCompras[DataEntrega],
+			            DAY
+			        )
+			    ),
+			    KEEPFILTERS(fCompras[Status] = "Entregue")
+			)
+		formatString: 0.00
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: 4fbc5e12-7847-4823-96cd-ec62e27f5d21
+
+	measure 'Delivered Orders by Delivery Date' =
+			
+			CALCULATE(
+			    [Delivered Orders],
+			    USERELATIONSHIP(
+			        dCalendario[Data],
+			        fCompras[DataEntrega]
+			    )
+			)
+		formatString: 0
+		displayFolder: 04 - Delivery & Lead Time
+		lineageTag: 20400b04-96b8-4f95-bd58-4edd3373fb4f
+
 	column Auxiliar
 		isHidden
 		formatString: 0
