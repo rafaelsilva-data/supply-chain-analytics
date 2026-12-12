@@ -186,6 +186,22 @@
             }
           }
         }
+      ],
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "_Medidas.Purchase Orders"
+          }
+        }
       ]
     },
     "visualContainerObjects": {
