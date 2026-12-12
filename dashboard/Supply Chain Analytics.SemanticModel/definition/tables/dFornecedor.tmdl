@@ -1,4 +1,4 @@
-table dim_fornecedor
+table dFornecedor
 	lineageTag: 24a0760e-930e-4a0d-a637-1799a568bd3f
 
 	column FornecedorID
@@ -35,11 +35,11 @@ table dim_fornecedor
 
 		annotation SummarizationSetBy = Automatic
 
-	partition dim_fornecedor = m
+	partition dFornecedor = m
 		mode: import
 		source =
 				let
-				  Origem = Csv.Document(File.Contents("C:\Portifolio\supply-chain-analytics\data\dim_fornecedor.csv"), [Delimiter = ";", Columns = 4, Encoding = 65001]),
+				  Origem = Csv.Document(File.Contents(pDataPath&"dim_fornecedor.csv"), [Delimiter = ";", Columns = 4, Encoding = 65001]),
 				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
 				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"FornecedorID", Int64.Type}, {"Fornecedor", type text}, {"UF", type text}, {"PrazoPadraoDias", Int64.Type}})
 				in

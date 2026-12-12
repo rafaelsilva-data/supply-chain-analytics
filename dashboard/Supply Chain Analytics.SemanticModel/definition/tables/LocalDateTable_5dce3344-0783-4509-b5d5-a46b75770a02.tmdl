@@ -110,7 +110,7 @@ table LocalDateTable_5dce3344-0783-4509-b5d5-a46b75770a02
 
 	partition LocalDateTable_5dce3344-0783-4509-b5d5-a46b75770a02 = calculated
 		mode: import
-		source = Calendar(Date(Year(MIN('fato_compras'[DataEntrega])), 1, 1), Date(Year(MAX('fato_compras'[DataEntrega])), 12, 31))
+		source = Calendar(Date(Year(MIN('fCompras'[DataEntrega])), 1, 1), Date(Year(MAX('fCompras'[DataEntrega])), 12, 31))
 
 	annotation __PBI_LocalDateTable = true
 

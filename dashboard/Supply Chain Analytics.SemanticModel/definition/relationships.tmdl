@@ -1,27 +1,27 @@
 relationship a33fba3c-fe96-4986-a6a9-7165222c763e
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fato_compras.DataPedido
+	fromColumn: fCompras.DataPedido
 	toColumn: LocalDateTable_2d373822-5dc3-4125-b3ce-386a9f57c5e3.Date
 
 relationship 47bf1caa-3b41-4ae6-b779-b063f6dccae4
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fato_compras.DataPrevista
+	fromColumn: fCompras.DataPrevista
 	toColumn: LocalDateTable_b60b0d65-7eaf-46d1-938e-0df5f6a557c2.Date
 
 relationship ad5ddfa8-ccf0-4f72-b292-3174d70baf61
 	joinOnDateBehavior: datePartOnly
-	fromColumn: fato_compras.DataEntrega
+	fromColumn: fCompras.DataEntrega
 	toColumn: LocalDateTable_5dce3344-0783-4509-b5d5-a46b75770a02.Date
 
 relationship AutoDetected_5e082f00-d715-4599-82e6-fb84ca0e7a0b
-	fromColumn: fato_compras.FornecedorID
-	toColumn: dim_fornecedor.FornecedorID
+	fromColumn: fCompras.FornecedorID
+	toColumn: dFornecedor.FornecedorID
 
 relationship AutoDetected_a2f002b0-69fa-4fef-9a44-b887fa0eef75
-	fromColumn: fato_compras.ItemID
-	toColumn: dim_item.ItemID
+	fromColumn: fCompras.ItemID
+	toColumn: dItem.ItemID
 
 relationship AutoDetected_293933c4-02aa-49bc-8e88-4a52269e3f3b
-	fromColumn: fato_compras.UnidadeID
-	toColumn: dim_unidade.UnidadeID
+	fromColumn: fCompras.UnidadeID
+	toColumn: dUnidade.UnidadeID
 

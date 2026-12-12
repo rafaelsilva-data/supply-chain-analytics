@@ -1,0 +1,10 @@
+/// Diretório de origem dos arquivos CSV do projeto Supply Chain Analytics.
+expression pDataPath =
+		let
+		    Fonte = "C:\Portifolio\supply-chain-analytics\data\" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+		in
+		    Fonte
+	lineageTag: a94e2e45-6452-417b-b35e-edbcfc42aa18
+
+	annotation PBI_ResultType = Text
+

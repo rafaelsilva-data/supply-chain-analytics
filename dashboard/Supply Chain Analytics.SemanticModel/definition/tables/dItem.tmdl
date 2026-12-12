@@ -1,4 +1,4 @@
-table dim_item
+table dItem
 	lineageTag: 432b671d-a9c6-40a8-96a5-bf537a1be08a
 
 	column ItemID
@@ -36,11 +36,11 @@ table dim_item
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
-	partition dim_item = m
+	partition dItem = m
 		mode: import
 		source =
 				let
-				  Origem = Csv.Document(File.Contents("C:\Portifolio\supply-chain-analytics\data\dim_item.csv"), [Delimiter = ";", Columns = 4, Encoding = 65001]),
+				  Origem = Csv.Document(File.Contents(pDataPath&"dim_item.csv"), [Delimiter = ";", Columns = 4, Encoding = 65001]),
 				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
 				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"ItemID", Int64.Type}, {"Item", type text}, {"Categoria", type text}, {"PrecoReferencia", type number}})
 				in

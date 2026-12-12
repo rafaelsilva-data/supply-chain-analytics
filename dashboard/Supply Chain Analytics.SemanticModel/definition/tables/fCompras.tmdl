@@ -1,4 +1,4 @@
-table fato_compras
+table fCompras
 	lineageTag: 03e40738-d26e-498d-b8d7-85769af25afe
 
 	column PedidoID
@@ -122,11 +122,11 @@ table fato_compras
 
 		annotation SummarizationSetBy = Automatic
 
-	partition fato_compras = m
+	partition fCompras = m
 		mode: import
 		source =
 				let
-				  Origem = Csv.Document(File.Contents("C:\Portifolio\supply-chain-analytics\data\fato_compras.csv"), [Delimiter = ";", Columns = 11, Encoding = 65001]),
+				  Origem = Csv.Document(File.Contents(pDataPath & "fato_compras.csv"), [Delimiter = ";", Columns = 11, Encoding = 65001]),
 				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
 				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"PedidoID", Int64.Type}, {"DataPedido", type date}, {"FornecedorID", Int64.Type}, {"ItemID", Int64.Type}, {"UnidadeID", Int64.Type}, {"Quantidade", Int64.Type}, {"PrecoUnitario", type number}, {"ValorPedido", type number}, {"DataPrevista", type date}, {"DataEntrega", type date}, {"Status", type text}})
 				in

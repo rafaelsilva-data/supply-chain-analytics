@@ -1,4 +1,4 @@
-table dim_unidade
+table dUnidade
 	lineageTag: 1412026f-f365-4476-a079-b4f08098a905
 
 	column UnidadeID
@@ -18,11 +18,11 @@ table dim_unidade
 
 		annotation SummarizationSetBy = Automatic
 
-	partition dim_unidade = m
+	partition dUnidade = m
 		mode: import
 		source =
 				let
-				  Origem = Csv.Document(File.Contents("C:\Portifolio\supply-chain-analytics\data\dim_unidade.csv"), [Delimiter = ";", Columns = 2, Encoding = 65001]),
+				  Origem = Csv.Document(File.Contents(pDataPath&"dim_unidade.csv"), [Delimiter = ";", Columns = 2, Encoding = 65001]),
 				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
 				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"UnidadeID", Int64.Type}, {"Unidade", type text}})
 				in

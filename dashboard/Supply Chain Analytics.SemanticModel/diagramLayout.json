@@ -13,8 +13,7 @@
             "x": 270,
             "y": 309
           },
-          "nodeIndex": "fato_compras",
-          "nodeLineageTag": "03e40738-d26e-498d-b8d7-85769af25afe",
+          "nodeIndex": "fCompras",
           "size": {
             "height": 300,
             "width": 234
@@ -26,8 +25,7 @@
             "x": 0,
             "y": 62
           },
-          "nodeIndex": "dim_fornecedor",
-          "nodeLineageTag": "24a0760e-930e-4a0d-a637-1799a568bd3f",
+          "nodeIndex": "dFornecedor",
           "size": {
             "height": 176,
             "width": 234
@@ -39,8 +37,7 @@
             "x": 0,
             "y": 590
           },
-          "nodeIndex": "dim_item",
-          "nodeLineageTag": "432b671d-a9c6-40a8-96a5-bf537a1be08a",
+          "nodeIndex": "dItem",
           "size": {
             "height": 176,
             "width": 234
@@ -52,8 +49,7 @@
             "x": 554,
             "y": 602
           },
-          "nodeIndex": "dim_unidade",
-          "nodeLineageTag": "1412026f-f365-4476-a079-b4f08098a905",
+          "nodeIndex": "dUnidade",
           "size": {
             "height": 128,
             "width": 234
