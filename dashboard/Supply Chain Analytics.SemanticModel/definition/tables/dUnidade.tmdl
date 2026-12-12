@@ -3,10 +3,13 @@ table dUnidade
 
 	column UnidadeID
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: dcbe34a3-5ebb-4660-9ccb-cea0fef5261f
 		summarizeBy: none
 		sourceColumn: UnidadeID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

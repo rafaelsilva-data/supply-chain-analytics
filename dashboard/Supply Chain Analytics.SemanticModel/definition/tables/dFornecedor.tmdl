@@ -3,10 +3,13 @@ table dFornecedor
 
 	column FornecedorID
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 09a7e242-18ea-4a77-b87c-5e57ba19c4f3
 		summarizeBy: none
 		sourceColumn: FornecedorID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

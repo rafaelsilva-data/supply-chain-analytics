@@ -3,10 +3,13 @@ table dItem
 
 	column ItemID
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: bfbba8b2-02d6-49a4-a025-473603c809c9
 		summarizeBy: none
 		sourceColumn: ItemID
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

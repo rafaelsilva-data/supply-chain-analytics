@@ -1,0 +1,20 @@
+table _Medidas
+	lineageTag: 62968c9d-fdcb-40a7-a35c-b52db3115418
+
+	column Auxiliar
+		formatString: 0
+		lineageTag: 398a1298-0f4c-4601-844a-5abb23d086e7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Auxiliar]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Medidas = calculated
+		mode: import
+		source =
+				
+				ROW("Auxiliar", BLANK())
+
+	annotation PBI_Id = d5570e8a6bcd4a7e85bf60a05b05ca89
+

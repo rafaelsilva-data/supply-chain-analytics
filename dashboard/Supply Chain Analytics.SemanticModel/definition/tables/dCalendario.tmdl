@@ -1,0 +1,206 @@
+table dCalendario
+	lineageTag: 21b66c3b-5405-4cb6-8dd8-e659a068363e
+	dataCategory: Time
+
+	column Data
+		isKey
+		formatString: General Date
+		lineageTag: eb1a6b20-99d5-49c7-94b1-a4887836ff37
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Data]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: 75b5eae9-9df6-4953-bbc3-0b6f4550dc7b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNumero
+		isHidden
+		formatString: 0
+		lineageTag: 884603fc-7d7f-4dd8-91e8-bf0cbb720fee
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesNumero]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		lineageTag: 630c7891-fdcb-4fbd-bbc5-6c1cbd330a38
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesAbrev
+		lineageTag: 9b96a460-2356-48b4-8634-e8aa8f6c9a7b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesAbrev]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMes
+		lineageTag: d2722ad7-848a-4103-9b51-0f855dc20ded
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnoMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoMesOrdem
+		isHidden
+		formatString: 0
+		lineageTag: 62adedba-89f8-4861-aca2-d9eb93130e38
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnoMesOrdem]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 19128d03-8312-491d-a376-5585c5dcd212
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnoTrimestre
+		lineageTag: e59ef31a-2843-4477-8ff6-66b0717b308a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [AnoTrimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		lineageTag: d49646d7-d786-4ade-b8c7-c46c2d8f79dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Semestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		formatString: 0
+		lineageTag: f0721107-8a57-45c6-99d5-34dafe7977be
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaSemanaNumero
+		isHidden
+		formatString: 0
+		lineageTag: 53ef421e-7261-42fe-99e4-9abe55075b8e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DiaSemanaNumero]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaSemana
+		lineageTag: a13e299d-10af-4aeb-9ded-42079f085002
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DiaSemana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaUtil
+		lineageTag: af98cb3c-fae0-4f68-bf69-317a7f9ab78e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DiaUtil]
+
+		annotation SummarizationSetBy = Automatic
+
+	column InicioMes
+		formatString: General Date
+		lineageTag: 1bf0408a-3bb7-4f2f-8e7e-e6ccb7e55841
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [InicioMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FimMes
+		formatString: General Date
+		lineageTag: 7a88871c-d554-4093-896f-dc2c942d5216
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FimMes]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = calculated
+		mode: import
+		source = ```
+				
+				VAR DataMinima =
+				    MIN(fCompras[DataPedido])
+				VAR DataMaxima =
+				    MAXX(
+				        fCompras,
+				        MAX(
+				            fCompras[DataPedido],
+				            MAX(
+				                fCompras[DataPrevista],
+				                fCompras[DataEntrega]
+				            )
+				        )
+				    )
+				RETURN
+				    SELECTCOLUMNS(
+				        ADDCOLUMNS(
+				            CALENDAR(
+				                DATE(YEAR(DataMinima), 1, 1),
+				                DATE(YEAR(DataMaxima), 12, 31)
+				            ),
+				            "Ano", YEAR([Date]),
+				            "MesNumero", MONTH([Date]),
+				            "Mes", FORMAT([Date], "mmmm", "pt-BR"),
+				            "MesAbrev", FORMAT([Date], "mmm", "pt-BR"),
+				            "AnoMes", FORMAT([Date], "mmm/yyyy", "pt-BR"),
+				            "AnoMesOrdem", YEAR([Date]) * 100 + MONTH([Date]),
+				            "Trimestre", "T" & QUARTER([Date]),
+				            "AnoTrimestre", YEAR([Date]) & "-T" & QUARTER([Date]),
+				            "Semestre", "S" & IF(MONTH([Date]) <= 6, 1, 2),
+				            "Dia", DAY([Date]),
+				            "DiaSemanaNumero", WEEKDAY([Date], 2),
+				            "DiaSemana", FORMAT([Date], "dddd", "pt-BR"),
+				            "DiaUtil", IF(WEEKDAY([Date], 2) <= 5, "Sim", "Não"),
+				            "InicioMes", DATE(YEAR([Date]), MONTH([Date]), 1),
+				            "FimMes", EOMONTH([Date], 0)
+				        ),
+				        "Data", [Date],
+				        "Ano", [Ano],
+				        "MesNumero", [MesNumero],
+				        "Mes", [Mes],
+				        "MesAbrev", [MesAbrev],
+				        "AnoMes", [AnoMes],
+				        "AnoMesOrdem", [AnoMesOrdem],
+				        "Trimestre", [Trimestre],
+				        "AnoTrimestre", [AnoTrimestre],
+				        "Semestre", [Semestre],
+				        "Dia", [Dia],
+				        "DiaSemanaNumero", [DiaSemanaNumero],
+				        "DiaSemana", [DiaSemana],
+				        "DiaUtil", [DiaUtil],
+				        "InicioMes", [InicioMes],
+				        "FimMes", [FimMes]
+				    )
+				
+				```
+
+	annotation PBI_Id = 87b37e368ad742bb866a7cfc91a669f7
+

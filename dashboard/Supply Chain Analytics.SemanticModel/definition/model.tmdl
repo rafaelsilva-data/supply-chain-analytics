@@ -7,20 +7,18 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
 annotation PBI_QueryOrder = ["fCompras","dFornecedor","dItem","dUnidade","pDataPath"]
 
 ref table fCompras
-ref table DateTableTemplate_d757c944-1357-44a4-bd4b-06de5da7648f
-ref table LocalDateTable_2d373822-5dc3-4125-b3ce-386a9f57c5e3
-ref table LocalDateTable_b60b0d65-7eaf-46d1-938e-0df5f6a557c2
-ref table LocalDateTable_5dce3344-0783-4509-b5d5-a46b75770a02
 ref table dFornecedor
 ref table dItem
 ref table dUnidade
+ref table dCalendario
+ref table _Medidas
 
 ref cultureInfo pt-BR
 
