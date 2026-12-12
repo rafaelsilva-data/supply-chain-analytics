@@ -1,0 +1,6 @@
+SUPPLY CHAIN ANALYTICS — Base sintética para portfólio
+Todos os dados são fictícios. Não representam a MRN nem qualquer empresa real.
+3.000 pedidos de uma linha cada, 40 fornecedores, 120 itens e 3 unidades. Período de pedidos: jan/2025 a nov/2026. Data de corte: 30/11/2026.
+CSV UTF-8 com BOM, separador ponto e vírgula, decimal vírgula, datas ISO AAAA-MM-DD. Importar com localidade Português (Brasil).
+Relacionar as três dimensões à fato pelos IDs, cardinalidade 1:N e filtro unidirecional. Criar dimensão calendário para DataPedido.
+ValorPedido = quantidade x preço unitário. Valores de pedidos cancelados não devem compor gastos contratados. Entrega no prazo: DataEntrega <= DataPrevista, somente entregues. Pedidos abertos podem estar vencidos ou não.

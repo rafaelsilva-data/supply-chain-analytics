@@ -1,0 +1,74 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 320
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 270,
+            "y": 309
+          },
+          "nodeIndex": "fato_compras",
+          "nodeLineageTag": "03e40738-d26e-498d-b8d7-85769af25afe",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 62
+          },
+          "nodeIndex": "dim_fornecedor",
+          "nodeLineageTag": "24a0760e-930e-4a0d-a637-1799a568bd3f",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 0,
+            "y": 590
+          },
+          "nodeIndex": "dim_item",
+          "nodeLineageTag": "432b671d-a9c6-40a8-96a5-bf537a1be08a",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 554,
+            "y": 602
+          },
+          "nodeIndex": "dim_unidade",
+          "nodeLineageTag": "1412026f-f365-4476-a079-b4f08098a905",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

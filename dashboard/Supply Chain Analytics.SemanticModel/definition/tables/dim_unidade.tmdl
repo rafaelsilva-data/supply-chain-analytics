@@ -1,0 +1,32 @@
+table dim_unidade
+	lineageTag: 1412026f-f365-4476-a079-b4f08098a905
+
+	column UnidadeID
+		dataType: int64
+		formatString: 0
+		lineageTag: dcbe34a3-5ebb-4660-9ccb-cea0fef5261f
+		summarizeBy: none
+		sourceColumn: UnidadeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unidade
+		dataType: string
+		lineageTag: e63e2808-0ebf-4c94-8f64-e9985d3c8222
+		summarizeBy: none
+		sourceColumn: Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_unidade = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Portifolio\supply-chain-analytics\data\dim_unidade.csv"), [Delimiter = ";", Columns = 2, Encoding = 65001]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"UnidadeID", Int64.Type}, {"Unidade", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

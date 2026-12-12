@@ -1,0 +1,136 @@
+table fato_compras
+	lineageTag: 03e40738-d26e-498d-b8d7-85769af25afe
+
+	column PedidoID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a238794-366a-4362-9e0a-43f08508258b
+		summarizeBy: count
+		sourceColumn: PedidoID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataPedido
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: da2df9e0-e71e-4738-bdb8-bdb5b3af3117
+		summarizeBy: none
+		sourceColumn: DataPedido
+
+		variation Variação
+			isDefault
+			relationship: a33fba3c-fe96-4986-a6a9-7165222c763e
+			defaultHierarchy: LocalDateTable_2d373822-5dc3-4125-b3ce-386a9f57c5e3.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FornecedorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bfbf494-a380-4309-861e-5c9ec43ce6a3
+		summarizeBy: none
+		sourceColumn: FornecedorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b8a696e-f08a-4122-9062-cfda8278d99c
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnidadeID
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bf927c7-5818-4c67-9ac3-54af4baf32d8
+		summarizeBy: none
+		sourceColumn: UnidadeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e7aa9ce-61f6-400a-840c-d6619f2ca560
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrecoUnitario
+		dataType: double
+		lineageTag: 6a3b65a0-080c-4022-8ff3-4503eba20298
+		summarizeBy: sum
+		sourceColumn: PrecoUnitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ValorPedido
+		dataType: double
+		lineageTag: e148d1f0-e946-4af9-8225-4a5249908e10
+		summarizeBy: sum
+		sourceColumn: ValorPedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DataPrevista
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d74e8908-4f62-40d7-8c1b-a8c503a522eb
+		summarizeBy: none
+		sourceColumn: DataPrevista
+
+		variation Variação
+			isDefault
+			relationship: 47bf1caa-3b41-4ae6-b779-b063f6dccae4
+			defaultHierarchy: LocalDateTable_b60b0d65-7eaf-46d1-938e-0df5f6a557c2.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DataEntrega
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d5660a18-ca8e-4f2e-ab03-da580ff5bfd3
+		summarizeBy: none
+		sourceColumn: DataEntrega
+
+		variation Variação
+			isDefault
+			relationship: ad5ddfa8-ccf0-4f72-b292-3174d70baf61
+			defaultHierarchy: LocalDateTable_5dce3344-0783-4509-b5d5-a46b75770a02.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Status
+		dataType: string
+		lineageTag: 72deccde-bf14-4817-ab0e-c907c58c8be2
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fato_compras = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Portifolio\supply-chain-analytics\data\fato_compras.csv"), [Delimiter = ";", Columns = 11, Encoding = 65001]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"PedidoID", Int64.Type}, {"DataPedido", type date}, {"FornecedorID", Int64.Type}, {"ItemID", Int64.Type}, {"UnidadeID", Int64.Type}, {"Quantidade", Int64.Type}, {"PrecoUnitario", type number}, {"ValorPedido", type number}, {"DataPrevista", type date}, {"DataEntrega", type date}, {"Status", type text}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

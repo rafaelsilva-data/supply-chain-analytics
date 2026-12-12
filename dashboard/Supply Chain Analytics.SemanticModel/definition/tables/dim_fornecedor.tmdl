@@ -1,0 +1,49 @@
+table dim_fornecedor
+	lineageTag: 24a0760e-930e-4a0d-a637-1799a568bd3f
+
+	column FornecedorID
+		dataType: int64
+		formatString: 0
+		lineageTag: 09a7e242-18ea-4a77-b87c-5e57ba19c4f3
+		summarizeBy: none
+		sourceColumn: FornecedorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fornecedor
+		dataType: string
+		lineageTag: a9181113-7fb6-491b-a287-798f54a7eae5
+		summarizeBy: none
+		sourceColumn: Fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column UF
+		dataType: string
+		lineageTag: c644da05-ddb3-4b25-94e6-32183873528b
+		summarizeBy: none
+		sourceColumn: UF
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrazoPadraoDias
+		dataType: int64
+		formatString: 0
+		lineageTag: b58c2b36-72e5-45ec-9856-0be31514f089
+		summarizeBy: none
+		sourceColumn: PrazoPadraoDias
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_fornecedor = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Portifolio\supply-chain-analytics\data\dim_fornecedor.csv"), [Delimiter = ";", Columns = 4, Encoding = 65001]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"FornecedorID", Int64.Type}, {"Fornecedor", type text}, {"UF", type text}, {"PrazoPadraoDias", Int64.Type}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Supply Chain Analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4f413d74-85f1-4ea2-9b90-3d4d0da25bec"
+  }
+}

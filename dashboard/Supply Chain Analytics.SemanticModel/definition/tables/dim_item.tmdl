@@ -1,0 +1,50 @@
+table dim_item
+	lineageTag: 432b671d-a9c6-40a8-96a5-bf537a1be08a
+
+	column ItemID
+		dataType: int64
+		formatString: 0
+		lineageTag: bfbba8b2-02d6-49a4-a025-473603c809c9
+		summarizeBy: none
+		sourceColumn: ItemID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Item
+		dataType: string
+		lineageTag: eaed122f-0b98-40b8-9635-f52ade028885
+		summarizeBy: none
+		sourceColumn: Item
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 05b0f0b1-fb60-4f91-a033-3258021db13c
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrecoReferencia
+		dataType: double
+		lineageTag: e8eeb136-f46d-4ef9-b6fb-ef697e3e7e95
+		summarizeBy: none
+		sourceColumn: PrecoReferencia
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition dim_item = m
+		mode: import
+		source =
+				let
+				  Origem = Csv.Document(File.Contents("C:\Portifolio\supply-chain-analytics\data\dim_item.csv"), [Delimiter = ";", Columns = 4, Encoding = 65001]),
+				  #"Cabeçalhos promovidos" = Table.PromoteHeaders(Origem, [PromoteAllScalars = true]),
+				  #"Tipo de coluna alterado" = Table.TransformColumnTypes(#"Cabeçalhos promovidos", {{"ItemID", Int64.Type}, {"Item", type text}, {"Categoria", type text}, {"PrecoReferencia", type number}})
+				in
+				  #"Tipo de coluna alterado"
+
+	annotation PBI_ResultType = Table
+
