@@ -1,7 +1,152 @@
 table _Medidas
 	lineageTag: 62968c9d-fdcb-40a7-a35c-b52db3115418
 
+	measure 'Total Records' = ```
+			
+			COUNTROWS(fCompras) 
+			```
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: ed5f08f0-f666-40ac-82d2-7c7b6fda4d8c
+
+	measure 'Unique Orders' =
+			
+			DISTINCTCOUNT(fCompras[PedidoID])
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: e17352da-e7bb-407f-a151-4f0e1f016f4e
+
+	measure 'Duplicate Order IDs' =
+			
+			[Total Records] - [Unique Orders]
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: 064c7964-fb3f-4aa5-8413-1ffd57d60060
+
+	measure 'Total Suppliers' =
+			
+			COUNTROWS(dFornecedor)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: fc2c4840-0667-4f0e-bf5e-ffa5004ca95e
+
+	measure 'Total Items' =
+			
+			COUNTROWS(dItem)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: 3dc6f05f-9a21-483c-bd64-f6ed572497a0
+
+	measure 'Total Units' =
+			
+			COUNTROWS(dUnidade)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: 3c13738b-dbe0-4ef1-8133-82dd8d23cf93
+
+	measure 'Invalid Quantities' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            fCompras[Quantidade] <= 0
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: ca28442f-6265-4f6c-b36a-cad9cac3dfe0
+
+	measure 'Invalid Order Values' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            ISBLANK(fCompras[ValorPedido]) ||
+			            fCompras[ValorPedido] < 0
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: aaece9e0-9892-43a9-927b-2b922fded9b8
+
+	measure 'Invalid Supplier Keys' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            ISBLANK(fCompras[FornecedorID]) ||
+			            ISBLANK(RELATED(dFornecedor[FornecedorID]))
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: a56a2e07-f62c-4b0c-a45a-667ad863d585
+
+	measure 'Invalid Item Keys' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            ISBLANK(fCompras[ItemID]) ||
+			            ISBLANK(RELATED(dItem[ItemID]))
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: d85f9aff-246c-4e5c-b4ac-784542bbe3d9
+
+	measure 'Invalid Unit Keys' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            ISBLANK(fCompras[UnidadeID]) ||
+			            ISBLANK(RELATED(dUnidade[UnidadeID]))
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: a53be6fb-6cab-41e2-9d66-7046ef2f1bc3
+
+	measure 'Order Value Mismatch' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            ABS(
+			                fCompras[ValorPedido] -
+			                ROUND(
+			                    fCompras[Quantidade] *
+			                    fCompras[PrecoUnitario],
+			                    2
+			                )
+			            ) > 0.01
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: 70e1da00-c477-43d0-be3a-cb4b172f946f
+
 	column Auxiliar
+		isHidden
 		formatString: 0
 		lineageTag: 398a1298-0f4c-4601-844a-5abb23d086e7
 		summarizeBy: sum

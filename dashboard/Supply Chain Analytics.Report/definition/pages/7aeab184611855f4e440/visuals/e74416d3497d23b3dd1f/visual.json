@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e74416d3497d23b3dd1f",
+  "position": {
+    "x": 132,
+    "y": 706,
+    "z": 2,
+    "height": 310,
+    "width": 1654,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fCompras"
+                    }
+                  },
+                  "Property": "Status"
+                }
+              },
+              "queryRef": "fCompras.Status",
+              "nativeQueryRef": "Status"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Total Records"
+                }
+              },
+              "queryRef": "_Medidas.Total Records",
+              "nativeQueryRef": "Total Records"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fCompras"
+                        }
+                      },
+                      "Property": "DataEntrega"
+                    }
+                  },
+                  "Function": 5
+                }
+              },
+              "queryRef": "fCompras.DataEntrega",
+              "nativeQueryRef": "Contagem de DataEntrega"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
