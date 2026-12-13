@@ -10,10 +10,11 @@
       "nodes": [
         {
           "location": {
-            "x": 270,
-            "y": 354.54090494816876
+            "x": 450.39464284657788,
+            "y": 316.48890997271872
           },
           "nodeIndex": "fCompras",
+          "nodeLineageTag": "03e40738-d26e-498d-b8d7-85769af25afe",
           "size": {
             "height": 300,
             "width": 234
@@ -22,8 +23,8 @@
         },
         {
           "location": {
-            "x": 0,
-            "y": 351.40292910713174
+            "x": 88.787988276050072,
+            "y": 357.04026169608733
           },
           "nodeIndex": "dFornecedor",
           "nodeLineageTag": "24a0760e-930e-4a0d-a637-1799a568bd3f",
@@ -35,8 +36,8 @@
         },
         {
           "location": {
-            "x": 755.46946659555022,
-            "y": 242.3448126742953
+            "x": 775.20013065689466,
+            "y": 346.63546556997312
           },
           "nodeIndex": "dItem",
           "nodeLineageTag": "432b671d-a9c6-40a8-96a5-bf537a1be08a",
@@ -48,8 +49,8 @@
         },
         {
           "location": {
-            "x": 742.55311146311567,
-            "y": 555.77839070278583
+            "x": 446.59315054294882,
+            "y": 651.61304471503036
           },
           "nodeIndex": "dUnidade",
           "nodeLineageTag": "1412026f-f365-4476-a079-b4f08098a905",
@@ -61,8 +62,8 @@
         },
         {
           "location": {
-            "x": 273.59768635374036,
-            "y": 43.622714844506284
+            "x": 452.5829960530794,
+            "y": 0
           },
           "nodeIndex": "dCalendario",
           "nodeLineageTag": "21b66c3b-5405-4cb6-8dd8-e659a068363e",
@@ -74,8 +75,8 @@
         },
         {
           "location": {
-            "x": 730.99657252564907,
-            "y": 10.869050607744555
+            "x": 23.511332611726175,
+            "y": 0
           },
           "nodeIndex": "_Medidas",
           "nodeLineageTag": "62968c9d-fdcb-40a7-a35c-b52db3115418",
@@ -87,7 +88,7 @@
         }
       ],
       "name": "Todas as tabelas",
-      "zoomValue": 79.5531820377001,
+      "zoomValue": 63.287087723234272,
       "pinKeyFieldsToTop": false,
       "showExtraHeaderInfo": false,
       "hideKeyFieldsWhenCollapsed": false,
