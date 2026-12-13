@@ -60,11 +60,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Spend Period"
+                  "Property": "Spend YTD"
                 }
               },
-              "queryRef": "_Medidas.Spend Period",
-              "nativeQueryRef": "Spend Period"
+              "queryRef": "_Medidas.Spend YTD",
+              "nativeQueryRef": "Spend YTD"
             },
             {
               "field": {
@@ -74,11 +74,11 @@
                       "Entity": "_Medidas"
                     }
                   },
-                  "Property": "Spend LY"
+                  "Property": "Spend YTD LY"
                 }
               },
-              "queryRef": "_Medidas.Spend LY",
-              "nativeQueryRef": "Spend LY"
+              "queryRef": "_Medidas.Spend YTD LY",
+              "nativeQueryRef": "Spend YTD LY"
             }
           ]
         }
@@ -137,7 +137,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Delivery Performance'"
+                  "Value": "'YTD Spend Trend'"
                 }
               }
             }
@@ -291,34 +291,6 @@
           }
         },
         "type": "Categorical"
-      },
-      {
-        "name": "d35c13e52bab1e743b9b",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Spend Period"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "0dcfe052b7e45e4dd8a4",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Spend LY"
-          }
-        },
-        "type": "Advanced"
       },
       {
         "name": "4272965c924a154bb9cd",

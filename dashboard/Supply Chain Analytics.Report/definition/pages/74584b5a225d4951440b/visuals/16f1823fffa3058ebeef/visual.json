@@ -119,7 +119,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Delivery Performance'"
+                  "Value": "'3-Month Moving Average'"
                 }
               }
             }

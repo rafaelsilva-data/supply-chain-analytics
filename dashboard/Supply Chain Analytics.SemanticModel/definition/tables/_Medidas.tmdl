@@ -1036,10 +1036,11 @@ table _Medidas
 			            )
 			        )
 			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
 		displayFolder: 05 - Time Intelligence
 		lineageTag: 38c8c0f2-9d68-4831-9c76-110096858498
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
 
 	measure 'Spend YTD Growth %' =
 			

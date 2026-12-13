@@ -165,7 +165,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Delivery Performance'"
+                  "Value": "'Monthly Spend vs. Previous Year'"
                 }
               }
             }
