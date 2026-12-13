@@ -1160,6 +1160,22 @@ table _Medidas
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	measure 'Spend YTD Variance' =
+			
+			VAR CurrentYTD = [Spend YTD]
+			VAR PreviousYTD = [Spend YTD LY]
+			RETURN
+			    IF(
+			        NOT ISBLANK(CurrentYTD) &&
+			        NOT ISBLANK(PreviousYTD),
+			        CurrentYTD - PreviousYTD
+			    )
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		displayFolder: 05 - Time Intelligence
+		lineageTag: 06dcd756-6299-45ed-8168-f4e638afd480
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
 	column Auxiliar
 		isHidden
 		formatString: 0

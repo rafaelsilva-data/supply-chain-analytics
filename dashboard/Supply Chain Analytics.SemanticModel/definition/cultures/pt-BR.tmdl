@@ -2466,6 +2466,16 @@ cultureInfo pt-BR
 			          }
 			        },
 			        {
+			          "unit": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.818
+			          }
+			        },
+			        {
 			          "aggregate unit": {
 			            "Type": "Noun",
 			            "State": "Suggested",
@@ -8457,6 +8467,16 @@ cultureInfo pt-BR
 			            },
 			            "Weight": 0.6
 			          }
+			        },
+			        {
+			          "Current YTD": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -8482,6 +8502,16 @@ cultureInfo pt-BR
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.623
+			          }
+			        },
+			        {
+			          "Previous YTD": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -8598,6 +8628,16 @@ cultureInfo pt-BR
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.489
+			          }
+			        },
+			        {
+			          "YTD Growth %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -8899,10 +8939,136 @@ cultureInfo pt-BR
 			          }
 			        }
 			      ]
+			    },
+			    "entity__medida.spend_YTD_variance": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "_Medidas",
+			          "ConceptualProperty": "Spend YTD Variance"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "spend YTD variance": {
+			            "State": "Generated"
+			          }
+			        },
+			        {
+			          "spend year to date variance": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.623
+			          }
+			        },
+			        {
+			          "spend ytd alteration": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "spend ytd modification": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "spend ytd adjustment": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.508
+			          }
+			        },
+			        {
+			          "spend ytd change": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "spend ytd discrepancy": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "spend ytd inconsistency": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "spend ytd disagreement": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "spend ytd variation": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "spend ytd divergence": {
+			            "Type": "Noun",
+			            "State": "Suggested",
+			            "Source": {
+			              "Agent": "Thesaurus"
+			            },
+			            "Weight": 0.482
+			          }
+			        },
+			        {
+			          "Variance": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
 			    }
 			  },
 			  "Relationships": {
-			    "f_compra_has_d_item": {
+			    "f_compra_has_entity__medida_spend_YTD_variance": {
 			      "Binding": {
 			        "ConceptualEntity": "fCompras"
 			      },
@@ -8913,9 +9079,9 @@ cultureInfo pt-BR
 			            "Entity": "f_compra"
 			          }
 			        },
-			        "d_item": {
+			        "entity__medida.spend_YTD_variance": {
 			          "Target": {
-			            "Entity": "d_item"
+			            "Entity": "entity__medida.spend_YTD_variance"
 			          }
 			        }
 			      },
@@ -8926,42 +9092,29 @@ cultureInfo pt-BR
 			              "Role": "f_compra"
 			            },
 			            "Object": {
-			              "Role": "d_item"
+			              "Role": "entity__medida.spend_YTD_variance"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "f_compras_have_d_items"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_item"
-			            },
-			            "Object": {
-			              "Role": "f_compra"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_items_have_f_compras"
+			          "ID": "f_compras_have_spend_YTD_variance"
 			        }
 			      ]
 			    },
-			    "f_compra_has_d_fornecedor": {
+			    "d_calendario_has_entity__medida_spend_YTD_variance": {
 			      "Binding": {
-			        "ConceptualEntity": "fCompras"
+			        "ConceptualEntity": "dCalendario"
 			      },
 			      "State": "Generated",
 			      "Roles": {
-			        "f_compra": {
+			        "d_calendario": {
 			          "Target": {
-			            "Entity": "f_compra"
+			            "Entity": "d_calendario"
 			          }
 			        },
-			        "d_fornecedor": {
+			        "entity__medida.spend_YTD_variance": {
 			          "Target": {
-			            "Entity": "d_fornecedor"
+			            "Entity": "entity__medida.spend_YTD_variance"
 			          }
 			        }
 			      },
@@ -8969,28 +9122,15 @@ cultureInfo pt-BR
 			        {
 			          "Attribute": {
 			            "Subject": {
-			              "Role": "f_compra"
+			              "Role": "d_calendario"
 			            },
 			            "Object": {
-			              "Role": "d_fornecedor"
+			              "Role": "entity__medida.spend_YTD_variance"
 			            }
 			          },
 			          "State": "Generated",
 			          "Weight": 0.99,
-			          "ID": "f_compras_have_d_fornecedors"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_fornecedor"
-			            },
-			            "Object": {
-			              "Role": "f_compra"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_fornecedors_have_f_compras"
+			          "ID": "d_calendarios_have_spend_YTD_variance"
 			        }
 			      ]
 			    },
@@ -13005,6 +13145,98 @@ cultureInfo pt-BR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "f_compras_have_pedido_ID"
+			        }
+			      ]
+			    },
+			    "f_compra_has_d_fornecedor": {
+			      "Binding": {
+			        "ConceptualEntity": "fCompras"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_compra": {
+			          "Target": {
+			            "Entity": "f_compra"
+			          }
+			        },
+			        "d_fornecedor": {
+			          "Target": {
+			            "Entity": "d_fornecedor"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_compra"
+			            },
+			            "Object": {
+			              "Role": "d_fornecedor"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_compras_have_d_fornecedors"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_fornecedor"
+			            },
+			            "Object": {
+			              "Role": "f_compra"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_fornecedors_have_f_compras"
+			        }
+			      ]
+			    },
+			    "f_compra_has_d_item": {
+			      "Binding": {
+			        "ConceptualEntity": "fCompras"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_compra": {
+			          "Target": {
+			            "Entity": "f_compra"
+			          }
+			        },
+			        "d_item": {
+			          "Target": {
+			            "Entity": "d_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_compra"
+			            },
+			            "Object": {
+			              "Role": "d_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_compras_have_d_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_item"
+			            },
+			            "Object": {
+			              "Role": "f_compra"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_items_have_f_compras"
 			        }
 			      ]
 			    },
