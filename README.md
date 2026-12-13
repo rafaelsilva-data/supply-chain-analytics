@@ -1,13 +1,25 @@
-<p align="center"><img src="assets/icons/logo-d20.svg" width="78" alt="D20 logo"></p>
-<h1 align="center">SUPPLY CHAIN ANALYTICS</h1>
-<p align="center"><strong>Procurement Performance Dashboard</strong></p>
-<p align="center">Business Intelligence · Spend Analytics · Supplier Performance</p>
 <p align="center">
-<img alt="Power BI" src="https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black">
-<img alt="DAX" src="https://img.shields.io/badge/DAX-7C3AED?style=flat-square">
-<img alt="Power Query" src="https://img.shields.io/badge/Power_Query-107C41?style=flat-square">
-<img alt="PBIP" src="https://img.shields.io/badge/PBIP-TMDL%20%2F%20PBIR-5B21B6?style=flat-square">
-<img alt="Status" src="https://img.shields.io/badge/Status-Pr%C3%A9--release-64748B?style=flat-square">
+  <img src="assets/icons/logo-d20.svg" width="78" alt="D20 logo">
+</p>
+
+<h1 align="center">SUPPLY CHAIN ANALYTICS</h1>
+
+<p align="center">
+  <strong>Procurement Performance Dashboard</strong>
+</p>
+
+<p align="center">
+  Business Intelligence · Spend Analytics · Supplier Performance
+</p>
+
+<p align="center">
+  <img alt="Power BI" src="https://img.shields.io/badge/Power_BI-F2C811?style=flat-square&logo=powerbi&logoColor=black">
+  <img alt="DAX" src="https://img.shields.io/badge/DAX-7C3AED?style=flat-square">
+  <img alt="Power Query" src="https://img.shields.io/badge/Power_Query-107C41?style=flat-square">
+  <img alt="PBIP" src="https://img.shields.io/badge/PBIP-TMDL%20%2F%20PBIR-5B21B6?style=flat-square">
+  <img alt="Status" src="https://img.shields.io/badge/Status-Stable-16A34A?style=flat-square">
+  <img alt="Version" src="https://img.shields.io/badge/Version-v1.0.0-7C3AED?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/License-MIT-64748B?style=flat-square">
 </p>
 
 ## 01. Visão geral | Project Overview
