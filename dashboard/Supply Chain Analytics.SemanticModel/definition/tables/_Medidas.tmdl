@@ -12,7 +12,7 @@ table _Medidas
 	measure 'Unique Orders' =
 			
 			DISTINCTCOUNT(fCompras[PedidoID])
-		formatString: 0
+		formatString: #,0
 		displayFolder: 00 - Data Quality
 		lineageTag: e17352da-e7bb-407f-a151-4f0e1f016f4e
 
@@ -1151,6 +1151,14 @@ table _Medidas
 		formatString: #,0
 		displayFolder: 05 - Time Intelligence
 		lineageTag: f82abb97-0b2f-4350-b0b8-99e63ceca399
+
+	measure 'Not Overdue Value' =
+			
+			[Backlog Value] - [Overdue Value]
+		displayFolder: 02 - Procurement
+		lineageTag: f6f58366-b2df-4dd9-873e-7332cec00875
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Auxiliar
 		isHidden

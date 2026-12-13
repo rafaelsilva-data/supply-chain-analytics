@@ -4,10 +4,10 @@
   "position": {
     "x": 986,
     "y": 698,
-    "z": 1003,
+    "z": 3000,
     "height": 332,
     "width": 800,
-    "tabOrder": 1003
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "lineChart",
@@ -259,34 +259,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "18adee7cf97159a3a523",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dCalendario"
-              }
-            },
-            "Property": "MesAbrev"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "434bcd89e79149d3003d",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Spend Period"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"

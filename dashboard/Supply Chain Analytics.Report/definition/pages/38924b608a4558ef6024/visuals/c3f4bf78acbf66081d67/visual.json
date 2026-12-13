@@ -4,10 +4,10 @@
   "position": {
     "x": 132,
     "y": 346,
-    "z": 1,
+    "z": 1000,
     "height": 400,
     "width": 800,
-    "tabOrder": 1
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -136,34 +136,6 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "a88c7b629e2c70724d07",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dFornecedor"
-              }
-            },
-            "Property": "Fornecedor"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "0efb2bc0e9bc34b68019",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Total Spend"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
         "name": "ac5e5582d41c24faf47b",
         "field": {
           "Column": {
@@ -264,48 +236,6 @@
           ]
         },
         "howCreated": "User"
-      },
-      {
-        "name": "3278a72a429be60bb2e9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Purchase Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "09b04c69c76fa5cc3e57",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Savings"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "aa5f54084ab4ade627d1",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Overdue Orders"
-          }
-        },
-        "type": "Advanced"
       }
     ]
   }

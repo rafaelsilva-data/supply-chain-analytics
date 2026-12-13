@@ -4,10 +4,10 @@
   "position": {
     "x": 960,
     "y": 346,
-    "z": 2,
+    "z": 2000,
     "height": 400,
     "width": 826,
-    "tabOrder": 2
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "lineClusteredColumnComboChart",
@@ -218,93 +218,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "ac5e5582d41c24faf47b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dFornecedor"
-              }
-            },
-            "Property": "Fornecedor"
-          }
-        },
-        "type": "TopN"
-      },
-      {
-        "name": "5ee7ce8bd13cddf29a44",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Total Spend"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "f14464520b2c5822a9bf",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Purchase Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "13ba4fa6621bc622d9c9",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Savings"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b44bd272f06916642dc5",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Overdue Orders"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "b6263c23b1f538303964",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Cumulative Supplier Spend %"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
   }
 }

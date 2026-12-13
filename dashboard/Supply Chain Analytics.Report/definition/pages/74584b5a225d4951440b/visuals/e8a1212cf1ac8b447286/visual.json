@@ -4,10 +4,10 @@
   "position": {
     "x": 132,
     "y": 698,
-    "z": 1002,
+    "z": 2000,
     "height": 332,
     "width": 828,
-    "tabOrder": 1002
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "lineChart",
@@ -277,34 +277,6 @@
             }
           ]
         }
-      },
-      {
-        "name": "60fb4f3805bce4d70e9f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dCalendario"
-              }
-            },
-            "Property": "MesAbrev"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "4272965c924a154bb9cd",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Medidas"
-              }
-            },
-            "Property": "Spend YTD Growth %"
-          }
-        },
-        "type": "Advanced"
       }
     ],
     "filterSortOrder": "Custom"
