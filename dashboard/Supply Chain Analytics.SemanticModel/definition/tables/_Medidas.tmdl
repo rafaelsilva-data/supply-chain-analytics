@@ -1185,8 +1185,39 @@ table _Medidas
 			    "C", "#94A3B8",
 			    "#CBD5E1"
 			)
-		displayFolder: 03 - Supplier Performance
+		displayFolder: 06 - Conditional Formatting
 		lineageTag: 418fe1c0-a88d-409a-be4e-7b445c4727c8
+
+	measure 'Savings Color' =
+			
+			VAR _Savings = [Savings]
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_Savings), "#CBD5E1",
+			        _Savings < 0, "#FB7185",
+			        _Savings > 0, "#34D399",
+			        "#CBD5E1"
+			    )
+		displayFolder: 06 - Conditional Formatting
+		lineageTag: 63219c93-e9f9-4e95-a94d-33522aaac4ca
+
+	measure 'On-Time Delivery Color' =
+			
+			VAR _OTD = [On-Time Delivery %]
+			
+			RETURN
+			    SWITCH(
+			        TRUE(),
+			        ISBLANK(_OTD), "#CBD5E1",
+			        _OTD < 0.80, "#FB7185",
+			        _OTD < 0.90, "#FBBF24",
+			        _OTD >= 0.90, "#34D399",
+			        "#CBD5E1"
+			    )
+		displayFolder: 06 - Conditional Formatting
+		lineageTag: a9b93cae-e423-49a6-9432-31be86dc7ebb
 
 	column Auxiliar
 		isHidden

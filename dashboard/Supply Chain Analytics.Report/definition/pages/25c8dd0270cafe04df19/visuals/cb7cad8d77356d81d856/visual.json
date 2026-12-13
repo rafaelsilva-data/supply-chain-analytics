@@ -497,12 +497,42 @@
       ],
       "values": [
         {
-          "properties": {},
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Supplier ABC Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
           "selector": {
             "data": [
               {
                 "dataViewWildcard": {
                   "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Medidas.Supplier ABC Class"
+          }
+        },
+        {
+          "properties": {},
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 2
                 }
               }
             ],
@@ -521,7 +551,7 @@
                           "Entity": "_Medidas"
                         }
                       },
-                      "Property": "Supplier ABC Class"
+                      "Property": "Savings Color"
                     }
                   }
                 }
@@ -532,11 +562,71 @@
             "data": [
               {
                 "dataViewWildcard": {
-                  "matchingOption": 2
+                  "matchingOption": 1
                 }
               }
             ],
-            "metadata": "_Medidas.Supplier ABC Class"
+            "metadata": "_Medidas.Savings %"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "Savings Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Medidas.Savings"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Medidas"
+                        }
+                      },
+                      "Property": "On-Time Delivery Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "_Medidas.On-Time Delivery %"
           }
         }
       ]
