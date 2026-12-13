@@ -85,20 +85,6 @@
               },
               "queryRef": "_Medidas.Average Ticket",
               "nativeQueryRef": "Average Ticket"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Medidas"
-                    }
-                  },
-                  "Property": "Spend YTD Growth %"
-                }
-              },
-              "queryRef": "_Medidas.Spend YTD Growth %",
-              "nativeQueryRef": "Spend YTD Growth %"
             }
           ]
         }
