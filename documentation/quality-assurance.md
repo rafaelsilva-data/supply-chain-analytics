@@ -77,10 +77,10 @@ Data de referência: 30/11/2026. Valores financeiros em BRL; percentuais em esca
 | Not Overdue Value | Formato BRL presente |
 | Average Lead Time | Fórmula original, sem exigência de DataPrevista |
 | Spend Moving Average 3M | Formato geral |
-| OTD Color | Verde a partir de 90%; 95% foi sugestão anterior |
+| OTD Color | Verde a partir de 90%; meta simulada definitiva escolhida pelo autor |
 | pDataPath | Caminho local parametrizado; ajuste necessário ao reproduzir |
 
-As três ressalvas de DAX/formatação não invalidam os totais atuais. Formalizar a meta simulada escolhida e, se desejado, padronizar a elegibilidade e o formato monetário antes do release.
+Decisão do autor: manter a meta simulada de OTD em 90%, a regra original de elegibilidade de Average Lead Time e o formato geral de Spend Moving Average 3M. Essas escolhas não são correções pendentes. A diferença de elegibilidade deve ser considerada se a base futura contiver datas previstas ausentes ou inválidas. Os testes funcionais permanecem pendentes.
 
 ## Testes finais no Power BI Desktop
 
