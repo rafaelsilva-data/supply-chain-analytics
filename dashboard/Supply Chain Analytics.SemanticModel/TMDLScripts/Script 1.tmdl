@@ -1,0 +1,1241 @@
+createOrReplace
+
+	table _Medidas
+		lineageTag: 62968c9d-fdcb-40a7-a35c-b52db3115418
+
+		measure 'Total Records' = ```
+				
+				COUNTROWS(fCompras) 
+				```
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: ed5f08f0-f666-40ac-82d2-7c7b6fda4d8c
+
+		measure 'Unique Orders' =
+				
+				DISTINCTCOUNT(fCompras[PedidoID])
+			formatString: #,0
+			displayFolder: 00 - Data Quality
+			lineageTag: e17352da-e7bb-407f-a151-4f0e1f016f4e
+
+		measure 'Duplicate Order IDs' =
+				
+				[Total Records] - [Unique Orders]
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: 064c7964-fb3f-4aa5-8413-1ffd57d60060
+
+		measure 'Total Suppliers' =
+				
+				COUNTROWS(dFornecedor)
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: fc2c4840-0667-4f0e-bf5e-ffa5004ca95e
+
+		measure 'Total Items' =
+				
+				COUNTROWS(dItem)
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: 3dc6f05f-9a21-483c-bd64-f6ed572497a0
+
+		measure 'Total Units' =
+				
+				COUNTROWS(dUnidade)
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: 3c13738b-dbe0-4ef1-8133-82dd8d23cf93
+
+		measure 'Invalid Quantities' =
+				
+				COALESCE(
+				    COUNTROWS(
+				        FILTER(
+				            fCompras,
+				            fCompras[Quantidade] <= 0
+				        )
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: ca28442f-6265-4f6c-b36a-cad9cac3dfe0
+
+		measure 'Invalid Order Values' =
+				
+				COALESCE(
+				    COUNTROWS(
+				        FILTER(
+				            fCompras,
+				            ISBLANK(fCompras[ValorPedido]) ||
+				            fCompras[ValorPedido] < 0
+				        )
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: aaece9e0-9892-43a9-927b-2b922fded9b8
+
+		measure 'Invalid Supplier Keys' =
+				
+				COALESCE(
+				    COUNTROWS(
+				        FILTER(
+				            fCompras,
+				            ISBLANK(fCompras[FornecedorID]) ||
+				            ISBLANK(RELATED(dFornecedor[FornecedorID]))
+				        )
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: a56a2e07-f62c-4b0c-a45a-667ad863d585
+
+		measure 'Invalid Item Keys' =
+				
+				COALESCE(
+				    COUNTROWS(
+				        FILTER(
+				            fCompras,
+				            ISBLANK(fCompras[ItemID]) ||
+				            ISBLANK(RELATED(dItem[ItemID]))
+				        )
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: d85f9aff-246c-4e5c-b4ac-784542bbe3d9
+
+		measure 'Invalid Unit Keys' =
+				
+				COALESCE(
+				    COUNTROWS(
+				        FILTER(
+				            fCompras,
+				            ISBLANK(fCompras[UnidadeID]) ||
+				            ISBLANK(RELATED(dUnidade[UnidadeID]))
+				        )
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: a53be6fb-6cab-41e2-9d66-7046ef2f1bc3
+
+		measure 'Order Value Mismatch' =
+				
+				COALESCE(
+				    COUNTROWS(
+				        FILTER(
+				            fCompras,
+				            ABS(
+				                fCompras[ValorPedido] -
+				                ROUND(
+				                    fCompras[Quantidade] *
+				                    fCompras[PrecoUnitario],
+				                    2
+				                )
+				            ) > 0.01
+				        )
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: 70e1da00-c477-43d0-be3a-cb4b172f946f
+
+		measure 'Total Spend' =
+				
+				CALCULATE(
+				    SUM(fCompras[ValorPedido]),
+				    KEEPFILTERS(
+				        fCompras[Status] IN {"Entregue", "Aberto"}
+				    )
+				)
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 01 - Financial Performance
+			lineageTag: e2b20316-6345-47db-85fe-6935881850cf
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Delivered Spend' =
+				
+				CALCULATE(
+				    SUM(fCompras[ValorPedido]),
+				    KEEPFILTERS(fCompras[Status] = "Entregue")
+				)
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 01 - Financial Performance
+			lineageTag: 32001660-5663-4f11-86ec-b5e61a9be160
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Open Spend' =
+				
+				CALCULATE(
+				    SUM(fCompras[ValorPedido]),
+				    KEEPFILTERS(fCompras[Status] = "Aberto")
+				)
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 01 - Financial Performance
+			lineageTag: 445c052c-6f19-40bf-8130-1376c06f6f21
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Cancelled Spend' =
+				
+				CALCULATE(
+				    SUM(fCompras[ValorPedido]),
+				    KEEPFILTERS(fCompras[Status] = "Cancelado")
+				)
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 01 - Financial Performance
+			lineageTag: 9359eee6-bea3-41a0-9b59-06fee7736de7
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Purchase Orders' =
+				
+				CALCULATE(
+				    DISTINCTCOUNT(fCompras[PedidoID]),
+				    KEEPFILTERS(
+				        fCompras[Status] IN {"Entregue", "Aberto"}
+				    )
+				)
+			formatString: #,0
+			displayFolder: 02 - Procurement
+			lineageTag: 002df047-6f35-4e4e-8505-17be1aab70ca
+
+		measure 'Average Ticket' =
+				
+				DIVIDE(
+				    [Total Spend],
+				    [Purchase Orders]
+				)
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 01 - Financial Performance
+			lineageTag: 4bb383ab-bf73-4b98-9804-59238de3c597
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Reference Spend' =
+				
+				CALCULATE(
+				    SUMX(
+				        fCompras,
+				        fCompras[Quantidade] *
+				        RELATED(dItem[PrecoReferencia])
+				    ),
+				    KEEPFILTERS(
+				        fCompras[Status] IN {"Entregue", "Aberto"}
+				    )
+				)
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 01 - Financial Performance
+			lineageTag: fbf078a2-fe34-4b95-9e23-f100045a0d45
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure Savings =
+				
+				[Reference Spend] - [Total Spend]
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 01 - Financial Performance
+			lineageTag: ed8fde2c-60cf-4310-b964-945f6364562d
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Savings %' =
+				
+				DIVIDE(
+				    [Savings],
+				    [Reference Spend]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 01 - Financial Performance
+			lineageTag: 6b7e00f8-d224-4b27-980f-39299670e78d
+
+		measure 'Total Quantity' =
+				
+				CALCULATE(
+				    SUM(fCompras[Quantidade]),
+				    KEEPFILTERS(
+				        fCompras[Status] IN {"Entregue", "Aberto"}
+				    )
+				)
+			formatString: 0
+			displayFolder: 02 - Procurement
+			lineageTag: 2056c743-4234-4f6b-85e0-5c7d96b71059
+
+		measure 'Delivered Orders' =
+				
+				COALESCE(
+				    CALCULATE(
+				        DISTINCTCOUNT(fCompras[PedidoID]),
+				        KEEPFILTERS(fCompras[Status] = "Entregue")
+				    ),
+				    0
+				)
+			formatString: #,0
+			displayFolder: 02 - Procurement
+			lineageTag: 953077b8-63b7-47be-a0a9-c6f50e3cb76a
+
+		measure 'Open Orders' =
+				
+				COALESCE(
+				    CALCULATE(
+				        DISTINCTCOUNT(fCompras[PedidoID]),
+				        KEEPFILTERS(fCompras[Status] = "Aberto")
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 02 - Procurement
+			lineageTag: c15c9dc4-4369-4772-9459-702a84106bfe
+
+		measure 'Cancelled Orders' =
+				
+				COALESCE(
+				    CALCULATE(
+				        DISTINCTCOUNT(fCompras[PedidoID]),
+				        KEEPFILTERS(fCompras[Status] = "Cancelado")
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 02 - Procurement
+			lineageTag: 94874422-1c79-47a2-9d75-c6ba65f87323
+
+		measure 'Order Completion Rate' =
+				
+				DIVIDE(
+				    [Delivered Orders],
+				    [Purchase Orders]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 02 - Procurement
+			lineageTag: b857ab93-05af-4799-8469-2f1a987f1188
+
+		measure 'Cancellation Rate' =
+				
+				DIVIDE(
+				    [Cancelled Orders],
+				    [Unique Orders]
+				)
+			formatString: #,0.00%;-#,0.00%;#,0.00%
+			displayFolder: 02 - Procurement
+			lineageTag: 5c74c4dd-93b6-4410-9cdf-83ddf609d730
+
+		measure 'Open Order Rate' =
+				
+				DIVIDE(
+				    [Open Orders],
+				    [Purchase Orders]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 02 - Procurement
+			lineageTag: dee7718c-6f02-40ba-a1ea-5d4856991a68
+
+		measure 'Backlog Value' =
+				
+				[Open Spend]
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 02 - Procurement
+			lineageTag: caf02a6d-3833-41ae-9678-0a145a7a70d6
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Average Quantity per Order' =
+				
+				DIVIDE(
+				    [Total Quantity],
+				    [Purchase Orders]
+				)
+			displayFolder: 02 - Procurement
+			lineageTag: 7a0c5c2a-3fd8-4101-aed4-6de022f804cf
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Analysis Date' =
+				
+				DATE(2026, 11, 30)
+			formatString: Short Date
+			displayFolder: 05 - Time Intelligence
+			lineageTag: cf2ce124-bba6-41cb-9abb-750b0ba8af18
+
+		measure 'Overdue Orders' =
+				
+				VAR ReferenceDate = [Analysis Date]
+				RETURN
+				    COALESCE(
+				        CALCULATE(
+				            DISTINCTCOUNT(fCompras[PedidoID]),
+				            KEEPFILTERS(fCompras[Status] = "Aberto"),
+				            KEEPFILTERS(
+				                FILTER(
+				                    fCompras,
+				                    NOT ISBLANK(fCompras[DataPrevista]) &&
+				                    fCompras[DataPrevista] < ReferenceDate &&
+				                    fCompras[DataPedido] <= ReferenceDate
+				                )
+				            )
+				        ),
+				        0
+				    )
+			formatString: 0
+			displayFolder: 02 - Procurement
+			lineageTag: 4428d382-1a6c-4345-8df3-089d0156fecd
+
+		measure 'Overdue Value' =
+				
+				VAR ReferenceDate = [Analysis Date]
+				RETURN
+				    COALESCE(
+				        CALCULATE(
+				            SUM(fCompras[ValorPedido]),
+				            KEEPFILTERS(fCompras[Status] = "Aberto"),
+				            KEEPFILTERS(
+				                FILTER(
+				                    fCompras,
+				                    NOT ISBLANK(fCompras[DataPrevista]) &&
+				                    fCompras[DataPrevista] < ReferenceDate &&
+				                    fCompras[DataPedido] <= ReferenceDate
+				                )
+				            )
+				        ),
+				        0
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 02 - Procurement
+			lineageTag: 1b5be086-3b98-44c6-ae7c-2d01128ef9c2
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Overdue Rate' =
+				
+				DIVIDE(
+				    [Overdue Orders],
+				    [Open Orders]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 02 - Procurement
+			lineageTag: a48b876d-cc04-421a-8acf-5293318bfe13
+
+		measure 'Active Suppliers' =
+				
+				COALESCE(
+				    CALCULATE(
+				        DISTINCTCOUNT(fCompras[FornecedorID]),
+				        KEEPFILTERS(
+				            fCompras[Status] IN {"Entregue", "Aberto"}
+				        )
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 03 - Supplier Performance
+			lineageTag: b102504d-fdff-4b8e-bd61-1eeea74110ba
+
+		measure 'Supplier Activity Rate' =
+				
+				DIVIDE(
+				    [Active Suppliers],
+				    [Total Suppliers]
+				)
+			formatString: #,0.00%;-#,0.00%;#,0.00%
+			displayFolder: 03 - Supplier Performance
+			lineageTag: ed4ca97a-5099-4d2d-9649-d0c18d00b044
+
+		measure 'Average Spend per Supplier' =
+				
+				DIVIDE(
+				    [Total Spend],
+				    [Active Suppliers]
+				)
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 03 - Supplier Performance
+			lineageTag: 51b28dfc-dbf0-48e9-a571-be5a23de03d4
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Selected Supplier Spend' =
+				
+				CALCULATE(
+				    [Total Spend],
+				    ALLSELECTED(dFornecedor)
+				)
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 03 - Supplier Performance
+			lineageTag: b7794b9e-a236-42f8-ae67-1261177e15e1
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Supplier Spend %' =
+				
+				DIVIDE(
+				    [Total Spend],
+				    [Selected Supplier Spend]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 03 - Supplier Performance
+			lineageTag: 0b82ac9d-7184-433e-8476-4669a9d4a046
+
+		measure 'Supplier Spend Rank' =
+				
+				VAR CurrentSpend =
+				    [Total Spend]
+				
+				VAR SupplierBase =
+				    CALCULATETABLE(
+				        ADDCOLUMNS(
+				            VALUES(dFornecedor[FornecedorID]),
+				            "@Spend", [Total Spend]
+				        ),
+				        ALLSELECTED(dFornecedor)
+				    )
+				
+				VAR ActiveBase =
+				    FILTER(
+				        SupplierBase,
+				        [@Spend] > 0
+				    )
+				
+				RETURN
+				    IF(
+				        HASONEVALUE(dFornecedor[FornecedorID]) &&
+				        CurrentSpend > 0,
+				        RANKX(
+				            ActiveBase,
+				            [@Spend],
+				            CurrentSpend,
+				            DESC,
+				            DENSE
+				        )
+				    )
+			formatString: 0
+			displayFolder: 03 - Supplier Performance
+			lineageTag: 2b3e7a18-a3a6-403d-880c-8dd649934f75
+
+		measure 'Top 5 Supplier Spend' =
+				
+				VAR SupplierBase =
+				    CALCULATETABLE(
+				        ADDCOLUMNS(
+				            VALUES(dFornecedor[FornecedorID]),
+				            "@Spend", [Total Spend]
+				        ),
+				        ALLSELECTED(dFornecedor)
+				    )
+				
+				VAR TopSuppliers =
+				    TOPN(
+				        5,
+				        FILTER(SupplierBase, [@Spend] > 0),
+				        [@Spend], DESC,
+				        dFornecedor[FornecedorID], ASC
+				    )
+				
+				RETURN
+				    SUMX(
+				        TopSuppliers,
+				        [@Spend]
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 03 - Supplier Performance
+			lineageTag: 8dd7ea3c-e3cf-4b38-9c8b-29f9783f5a76
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Top 5 Supplier Concentration' =
+				
+				DIVIDE(
+				    [Top 5 Supplier Spend],
+				    [Selected Supplier Spend]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 03 - Supplier Performance
+			lineageTag: 1ae5a95c-14bf-4e35-a323-3964a7ba9b85
+
+		measure 'Top 10 Supplier Spend' =
+				
+				VAR SupplierBase =
+				    CALCULATETABLE(
+				        ADDCOLUMNS(
+				            VALUES(dFornecedor[FornecedorID]),
+				            "@Spend", [Total Spend]
+				        ),
+				        ALLSELECTED(dFornecedor)
+				    )
+				
+				VAR TopSuppliers =
+				    TOPN(
+				        10,
+				        FILTER(SupplierBase, [@Spend] > 0),
+				        [@Spend], DESC,
+				        dFornecedor[FornecedorID], ASC
+				    )
+				
+				RETURN
+				    SUMX(
+				        TopSuppliers,
+				        [@Spend]
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 03 - Supplier Performance
+			lineageTag: ca7d15f2-6b05-4f16-9c67-951941804a7e
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Top 10 Supplier Concentration' =
+				
+				DIVIDE(
+				    [Top 10 Supplier Spend],
+				    [Selected Supplier Spend]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 03 - Supplier Performance
+			lineageTag: d391811d-b31b-4256-b471-c603f73d261e
+
+		measure 'Cumulative Supplier Spend' =
+				
+				VAR CurrentSpend =
+				    [Total Spend]
+				
+				VAR CurrentSupplier =
+				    SELECTEDVALUE(dFornecedor[FornecedorID])
+				
+				VAR SupplierBase =
+				    CALCULATETABLE(
+				        ADDCOLUMNS(
+				            VALUES(dFornecedor[FornecedorID]),
+				            "@Spend", [Total Spend]
+				        ),
+				        ALLSELECTED(dFornecedor)
+				    )
+				
+				RETURN
+				    IF(
+				        HASONEVALUE(dFornecedor[FornecedorID]) &&
+				        CurrentSpend > 0,
+				        SUMX(
+				            FILTER(
+				                SupplierBase,
+				                [@Spend] > CurrentSpend ||
+				                (
+				                    [@Spend] = CurrentSpend &&
+				                    dFornecedor[FornecedorID] <= CurrentSupplier
+				                )
+				            ),
+				            [@Spend]
+				        )
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 03 - Supplier Performance
+			lineageTag: d039a2db-31f6-428c-9380-e5b013086a2f
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Cumulative Supplier Spend %' =
+				
+				DIVIDE(
+				    [Cumulative Supplier Spend],
+				    [Selected Supplier Spend]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 03 - Supplier Performance
+			lineageTag: c3bf0b9c-0253-4ed7-abec-dd1c5aac35a9
+
+		measure 'Supplier ABC Class' =
+				
+				VAR CumulativeBefore =
+				    DIVIDE(
+				        [Cumulative Supplier Spend] - [Total Spend],
+				        [Selected Supplier Spend]
+				    )
+				
+				RETURN
+				    IF(
+				        HASONEVALUE(dFornecedor[FornecedorID]) &&
+				        [Total Spend] > 0,
+				        SWITCH(
+				            TRUE(),
+				            CumulativeBefore < 0.80, "A",
+				            CumulativeBefore < 0.95, "B",
+				            "C"
+				        )
+				    )
+			displayFolder: 03 - Supplier Performance
+			lineageTag: 0fceb929-591d-4b5c-bb96-8007ebfe91f3
+
+		measure 'Eligible Deliveries' =
+				
+				COALESCE(
+				    CALCULATE(
+				        DISTINCTCOUNT(fCompras[PedidoID]),
+				        KEEPFILTERS(fCompras[Status] = "Entregue"),
+				        KEEPFILTERS(
+				            FILTER(
+				                fCompras,
+				                NOT ISBLANK(fCompras[DataPedido]) &&
+				                NOT ISBLANK(fCompras[DataEntrega]) &&
+				                NOT ISBLANK(fCompras[DataPrevista]) &&
+				                fCompras[DataEntrega] >= fCompras[DataPedido] &&
+				                fCompras[DataPrevista] >= fCompras[DataPedido]
+				            )
+				        )
+				    ),
+				    0
+				)
+			formatString: #,0
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: fa50137c-b5c8-444c-82d0-6986e862f439
+
+		measure 'Invalid Delivery Dates' =
+				
+				[Delivered Orders] - [Eligible Deliveries]
+			formatString: 0
+			displayFolder: 00 - Data Quality
+			lineageTag: faa8c63b-ea27-4f38-bed9-d2349549e9d6
+
+		measure 'Average Lead Time' =
+				
+				CALCULATE(
+				    AVERAGEX(
+				        FILTER(
+				            fCompras,
+				            NOT ISBLANK(fCompras[DataPedido]) &&
+				            NOT ISBLANK(fCompras[DataEntrega]) &&
+				            fCompras[DataEntrega] >= fCompras[DataPedido]
+				        ),
+				        DATEDIFF(
+				            fCompras[DataPedido],
+				            fCompras[DataEntrega],
+				            DAY
+				        )
+				    ),
+				    KEEPFILTERS(fCompras[Status] = "Entregue")
+				)
+			formatString: 0.00
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: c9c7ea99-111f-4068-83ae-eb54e2e5e3aa
+
+		measure 'Average Planned Lead Time' =
+				
+				CALCULATE(
+				    AVERAGEX(
+				        FILTER(
+				            fCompras,
+				            NOT ISBLANK(fCompras[DataPedido]) &&
+				            NOT ISBLANK(fCompras[DataEntrega]) &&
+				            NOT ISBLANK(fCompras[DataPrevista]) &&
+				            fCompras[DataEntrega] >= fCompras[DataPedido] &&
+				            fCompras[DataPrevista] >= fCompras[DataPedido]
+				        ),
+				        DATEDIFF(
+				            fCompras[DataPedido],
+				            fCompras[DataPrevista],
+				            DAY
+				        )
+				    ),
+				    KEEPFILTERS(fCompras[Status] = "Entregue")
+				)
+			formatString: 0.00
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: cdbfc29c-1296-4da8-a6a2-24a471442cc7
+
+		measure 'Average Lead Time Variance' =
+				
+				CALCULATE(
+				    AVERAGEX(
+				        FILTER(
+				            fCompras,
+				            NOT ISBLANK(fCompras[DataPedido]) &&
+				            NOT ISBLANK(fCompras[DataEntrega]) &&
+				            NOT ISBLANK(fCompras[DataPrevista]) &&
+				            fCompras[DataEntrega] >= fCompras[DataPedido] &&
+				            fCompras[DataPrevista] >= fCompras[DataPedido]
+				        ),
+				        DATEDIFF(
+				            fCompras[DataPrevista],
+				            fCompras[DataEntrega],
+				            DAY
+				        )
+				    ),
+				    KEEPFILTERS(fCompras[Status] = "Entregue")
+				)
+			formatString: 0.00
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: 2a88cd43-0504-499c-ac7b-7d5446e781c9
+
+		measure 'On-Time Orders' =
+				
+				COALESCE(
+				    CALCULATE(
+				        [Eligible Deliveries],
+				        KEEPFILTERS(
+				            fCompras[DataEntrega] <= fCompras[DataPrevista]
+				        )
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: 5a45e9c4-58f0-46a3-b96c-c98ede9ab760
+
+		measure 'Late Orders' =
+				
+				COALESCE(
+				    CALCULATE(
+				        [Eligible Deliveries],
+				        KEEPFILTERS(
+				            fCompras[DataEntrega] > fCompras[DataPrevista]
+				        )
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: c5e30713-7f60-4462-838c-82b7830ab5b6
+
+		measure 'Early Orders' =
+				
+				COALESCE(
+				    CALCULATE(
+				        [Eligible Deliveries],
+				        KEEPFILTERS(
+				            fCompras[DataEntrega] < fCompras[DataPrevista]
+				        )
+				    ),
+				    0
+				)
+			formatString: 0
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: 5996f541-cafa-4fcf-b0a0-cb77fb8eb1b5
+
+		measure 'On-Time Delivery %' =
+				
+				DIVIDE(
+				    [On-Time Orders],
+				    [Eligible Deliveries]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: 573ec651-6a11-4f33-ba37-e501b202f9d5
+
+		measure 'Late Delivery %' =
+				
+				DIVIDE(
+				    [Late Orders],
+				    [Eligible Deliveries]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: 0ba25897-4b29-40c4-86e3-b12761d608ca
+
+		measure 'Average Delay Days' =
+				
+				CALCULATE(
+				    AVERAGEX(
+				        FILTER(
+				            fCompras,
+				            NOT ISBLANK(fCompras[DataPedido]) &&
+				            NOT ISBLANK(fCompras[DataEntrega]) &&
+				            NOT ISBLANK(fCompras[DataPrevista]) &&
+				            fCompras[DataPrevista] >= fCompras[DataPedido] &&
+				            fCompras[DataEntrega] > fCompras[DataPrevista]
+				        ),
+				        DATEDIFF(
+				            fCompras[DataPrevista],
+				            fCompras[DataEntrega],
+				            DAY
+				        )
+				    ),
+				    KEEPFILTERS(fCompras[Status] = "Entregue")
+				)
+			formatString: 0.00
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: 4fbc5e12-7847-4823-96cd-ec62e27f5d21
+
+		measure 'Delivered Orders by Delivery Date' =
+				
+				CALCULATE(
+				    [Delivered Orders],
+				    USERELATIONSHIP(
+				        dCalendario[Data],
+				        fCompras[DataEntrega]
+				    )
+				)
+			formatString: 0
+			displayFolder: 04 - Delivery & Lead Time
+			lineageTag: 20400b04-96b8-4f95-bd58-4edd3373fb4f
+
+		measure 'Spend Period' =
+				
+				VAR Cutoff = [Analysis Date]
+				RETURN
+				    CALCULATE(
+				        [Total Spend],
+				        KEEPFILTERS(
+				            dCalendario[Data] <= Cutoff
+				        )
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 05 - Time Intelligence
+			lineageTag: 6f794a8a-7ab9-4cd6-8bb1-2b6b109f3222
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Spend PM' =
+				
+				VAR Cutoff = [Analysis Date]
+				RETURN
+				    IF(
+				        MIN(dCalendario[Data]) <= Cutoff,
+				        CALCULATE(
+				            [Total Spend],
+				            DATEADD(
+				                dCalendario[Data],
+				                -1,
+				                MONTH
+				            )
+				        )
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 05 - Time Intelligence
+			lineageTag: c92974d9-dc91-4104-96e1-3ff44ec26e2f
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Spend MoM' =
+				
+				VAR CurrentSpend = [Spend Period]
+				VAR PreviousSpend = [Spend PM]
+				RETURN
+				    IF(
+				        NOT ISBLANK(CurrentSpend) &&
+				        NOT ISBLANK(PreviousSpend),
+				        CurrentSpend - PreviousSpend
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 05 - Time Intelligence
+			lineageTag: 6d0acce0-2d9f-4b6e-8dce-e77aef319b89
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Spend MoM %' =
+				
+				DIVIDE(
+				    [Spend MoM],
+				    [Spend PM]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 05 - Time Intelligence
+			lineageTag: 6e800226-a3a4-4863-9b54-7c70e592f592
+
+		measure 'Spend LY' =
+				
+				VAR Cutoff = [Analysis Date]
+				VAR CurrentDates =
+				    FILTER(
+				        VALUES(dCalendario[Data]),
+				        dCalendario[Data] <= Cutoff
+				    )
+				RETURN
+				    IF(
+				        NOT ISEMPTY(CurrentDates),
+				        CALCULATE(
+				            [Total Spend],
+				            REMOVEFILTERS(dCalendario),
+				            SAMEPERIODLASTYEAR(CurrentDates)
+				        )
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 05 - Time Intelligence
+			lineageTag: 996c5d15-e0db-43f4-8cd3-636a2e58daea
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Spend YoY' =
+				
+				VAR CurrentSpend = [Spend Period]
+				VAR PreviousSpend = [Spend LY]
+				RETURN
+				    IF(
+				        NOT ISBLANK(CurrentSpend) &&
+				        NOT ISBLANK(PreviousSpend),
+				        CurrentSpend - PreviousSpend
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 05 - Time Intelligence
+			lineageTag: acf0e789-5515-46d5-a213-db1d3635faad
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Spend YoY %' =
+				
+				DIVIDE(
+				    [Spend YoY],
+				    [Spend LY]
+				)
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 05 - Time Intelligence
+			lineageTag: 4da4246f-7ad3-469a-94cf-eb5e6eb28df9
+
+		measure 'Spend YTD' =
+				
+				VAR Cutoff = [Analysis Date]
+				VAR EndDate =
+				    MIN(
+				        MAX(dCalendario[Data]),
+				        Cutoff
+				    )
+				VAR StartDate =
+				    DATE(YEAR(EndDate), 1, 1)
+				RETURN
+				    IF(
+				        MIN(dCalendario[Data]) <= Cutoff,
+				        CALCULATE(
+				            [Total Spend],
+				            REMOVEFILTERS(dCalendario),
+				            DATESBETWEEN(
+				                dCalendario[Data],
+				                StartDate,
+				                EndDate
+				            )
+				        )
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 05 - Time Intelligence
+			lineageTag: fcea2a77-45ae-47b3-8bba-a4f4bf3614db
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Spend YTD LY' =
+				
+				VAR Cutoff = [Analysis Date]
+				VAR EndDate =
+				    MIN(
+				        MAX(dCalendario[Data]),
+				        Cutoff
+				    )
+				VAR EndDateLY =
+				    EDATE(EndDate, -12)
+				VAR StartDateLY =
+				    DATE(YEAR(EndDateLY), 1, 1)
+				RETURN
+				    IF(
+				        MIN(dCalendario[Data]) <= Cutoff,
+				        CALCULATE(
+				            [Total Spend],
+				            REMOVEFILTERS(dCalendario),
+				            DATESBETWEEN(
+				                dCalendario[Data],
+				                StartDateLY,
+				                EndDateLY
+				            )
+				        )
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 05 - Time Intelligence
+			lineageTag: 38c8c0f2-9d68-4831-9c76-110096858498
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Spend YTD Growth %' =
+				
+				VAR CurrentYTD = [Spend YTD]
+				VAR PreviousYTD = [Spend YTD LY]
+				RETURN
+				    IF(
+				        NOT ISBLANK(CurrentYTD) &&
+				        NOT ISBLANK(PreviousYTD),
+				        DIVIDE(
+				            CurrentYTD - PreviousYTD,
+				            PreviousYTD
+				        )
+				    )
+			formatString: 0.00%;-0.00%;0.00%
+			displayFolder: 05 - Time Intelligence
+			lineageTag: 988c295a-c3e6-42de-83ee-24c026eb4bfc
+
+		measure 'Spend Rolling 3M' =
+				
+				VAR Cutoff = [Analysis Date]
+				VAR EndDate =
+				    MIN(
+				        MAX(dCalendario[Data]),
+				        Cutoff
+				    )
+				VAR StartDate =
+				    EOMONTH(EndDate, -3) + 1
+				RETURN
+				    IF(
+				        MIN(dCalendario[Data]) <= Cutoff &&
+				        StartDate >= DATE(2025, 1, 1),
+				        CALCULATE(
+				            [Total Spend],
+				            REMOVEFILTERS(dCalendario),
+				            DATESBETWEEN(
+				                dCalendario[Data],
+				                StartDate,
+				                EndDate
+				            )
+				        )
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 05 - Time Intelligence
+			lineageTag: 8002d3cc-78bd-4bd7-a175-d3d70c179ade
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Spend Moving Average 3M' =
+				
+				DIVIDE(
+				    [Spend Rolling 3M],
+				    3
+				)
+			displayFolder: 05 - Time Intelligence
+			lineageTag: f3ff9769-4193-4244-b7dc-819b228721dc
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Savings YTD' =
+				
+				VAR Cutoff = [Analysis Date]
+				VAR EndDate =
+				    MIN(
+				        MAX(dCalendario[Data]),
+				        Cutoff
+				    )
+				RETURN
+				    IF(
+				        MIN(dCalendario[Data]) <= Cutoff,
+				        CALCULATE(
+				            [Savings],
+				            REMOVEFILTERS(dCalendario),
+				            DATESBETWEEN(
+				                dCalendario[Data],
+				                DATE(YEAR(EndDate), 1, 1),
+				                EndDate
+				            )
+				        )
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 05 - Time Intelligence
+			lineageTag: 9bb3714a-f309-4907-a7b5-74533bc722c0
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Purchase Orders YTD' =
+				
+				VAR Cutoff = [Analysis Date]
+				VAR EndDate =
+				    MIN(
+				        MAX(dCalendario[Data]),
+				        Cutoff
+				    )
+				RETURN
+				    IF(
+				        MIN(dCalendario[Data]) <= Cutoff,
+				        CALCULATE(
+				            [Purchase Orders],
+				            REMOVEFILTERS(dCalendario),
+				            DATESBETWEEN(
+				                dCalendario[Data],
+				                DATE(YEAR(EndDate), 1, 1),
+				                EndDate
+				            )
+				        )
+				    )
+			formatString: #,0
+			displayFolder: 05 - Time Intelligence
+			lineageTag: f82abb97-0b2f-4350-b0b8-99e63ceca399
+
+		measure 'Not Overdue Value' =
+				
+				[Backlog Value] - [Overdue Value]
+			displayFolder: 02 - Procurement
+			lineageTag: f6f58366-b2df-4dd9-873e-7332cec00875
+
+			annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		measure 'Spend YTD Variance' =
+				
+				VAR CurrentYTD = [Spend YTD]
+				VAR PreviousYTD = [Spend YTD LY]
+				RETURN
+				    IF(
+				        NOT ISBLANK(CurrentYTD) &&
+				        NOT ISBLANK(PreviousYTD),
+				        CurrentYTD - PreviousYTD
+				    )
+			formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+			displayFolder: 05 - Time Intelligence
+			lineageTag: 06dcd756-6299-45ed-8168-f4e638afd480
+
+			annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+		measure 'Supplier ABC Color' =
+				
+				SWITCH(
+				    [Supplier ABC Class],
+				    "A", "#A78BFA",
+				    "B", "#60A5FA",
+				    "C", "#94A3B8",
+				    "#CBD5E1"
+				)
+			displayFolder: 06 - Conditional Formatting
+			lineageTag: 418fe1c0-a88d-409a-be4e-7b445c4727c8
+
+		measure 'Savings Color' =
+				
+				VAR _Savings = [Savings]
+				
+				RETURN
+				    SWITCH(
+				        TRUE(),
+				        ISBLANK(_Savings), "#CBD5E1",
+				        _Savings < 0, "#FB7185",
+				        _Savings > 0, "#34D399",
+				        "#CBD5E1"
+				    )
+			displayFolder: 06 - Conditional Formatting
+			lineageTag: 63219c93-e9f9-4e95-a94d-33522aaac4ca
+
+		measure 'On-Time Delivery Color' =
+				
+				VAR _OTD = [On-Time Delivery %]
+				
+				RETURN
+				    SWITCH(
+				        TRUE(),
+				        ISBLANK(_OTD), "#CBD5E1",
+				        _OTD < 0.80, "#FB7185",
+				        _OTD < 0.90, "#FBBF24",
+				        _OTD >= 0.90, "#34D399",
+				        "#CBD5E1"
+				    )
+			displayFolder: 06 - Conditional Formatting
+			lineageTag: a9b93cae-e423-49a6-9432-31be86dc7ebb
+
+		column Auxiliar
+			isHidden
+			formatString: 0
+			lineageTag: 398a1298-0f4c-4601-844a-5abb23d086e7
+			summarizeBy: sum
+			isNameInferred
+			sourceColumn: [Auxiliar]
+
+			annotation SummarizationSetBy = Automatic
+
+		partition _Medidas = calculated
+			mode: import
+			source =
+					
+					ROW("Auxiliar", BLANK())
+
+		annotation PBI_Id = d5570e8a6bcd4a7e85bf60a05b05ca89
+

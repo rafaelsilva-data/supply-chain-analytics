@@ -1155,10 +1155,11 @@ table _Medidas
 	measure 'Not Overdue Value' =
 			
 			[Backlog Value] - [Overdue Value]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
 		displayFolder: 02 - Procurement
 		lineageTag: f6f58366-b2df-4dd9-873e-7332cec00875
 
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
 
 	measure 'Spend YTD Variance' =
 			
@@ -1218,6 +1219,117 @@ table _Medidas
 			    )
 		displayFolder: 06 - Conditional Formatting
 		lineageTag: a9b93cae-e423-49a6-9432-31be86dc7ebb
+
+	measure 'Missing Order IDs' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            ISBLANK(fCompras[PedidoID])
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: dfff22fb-54ee-41c7-a8a8-711d14cad469
+
+	measure 'Invalid Unit Prices' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            ISBLANK(fCompras[PrecoUnitario]) ||
+			            fCompras[PrecoUnitario] <= 0
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: 6d451f95-ae4a-48b9-a2ff-e44accd9cc8b
+
+	measure 'Invalid Reference Prices' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            dItem,
+			            ISBLANK(dItem[PrecoReferencia]) ||
+			            dItem[PrecoReferencia] <= 0
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: 9318fb0b-8a9e-4a97-a761-322b2cebfdfa
+
+	measure 'Invalid Order Status' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            NOT (
+			                fCompras[Status] IN {
+			                    "Entregue",
+			                    "Aberto",
+			                    "Cancelado"
+			                }
+			            )
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: c35680e8-f7ac-46a9-9f20-b8af8a542063
+
+	measure 'Invalid Order Dates' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            ISBLANK(fCompras[DataPedido]) ||
+			            ISBLANK(fCompras[DataPrevista]) ||
+			            fCompras[DataPrevista] <
+			                fCompras[DataPedido]
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: f566b646-7cee-4a1e-b8a3-e5c95542d249
+
+	measure 'Delivery Status Mismatch' =
+			
+			COALESCE(
+			    COUNTROWS(
+			        FILTER(
+			            fCompras,
+			            (
+			                fCompras[Status] = "Entregue" &&
+			                ISBLANK(fCompras[DataEntrega])
+			            ) ||
+			            (
+			                fCompras[Status] IN {
+			                    "Aberto",
+			                    "Cancelado"
+			                } &&
+			                NOT ISBLANK(fCompras[DataEntrega])
+			            )
+			        )
+			    ),
+			    0
+			)
+		formatString: 0
+		displayFolder: 00 - Data Quality
+		lineageTag: ef21f8d6-3174-481d-bdbd-e04525b38942
 
 	column Auxiliar
 		isHidden
