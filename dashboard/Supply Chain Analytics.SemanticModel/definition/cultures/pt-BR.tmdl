@@ -907,6 +907,16 @@ cultureInfo pt-BR
 			          "fornecedor": {
 			            "State": "Generated"
 			          }
+			        },
+			        {
+			          "Supplier": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -4991,6 +5001,16 @@ cultureInfo pt-BR
 			            },
 			            "Weight": 0.485
 			          }
+			        },
+			        {
+			          "Overdue": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -5753,6 +5773,16 @@ cultureInfo pt-BR
 			            },
 			            "Weight": 0.492
 			          }
+			        },
+			        {
+			          "Spend %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -5848,6 +5878,16 @@ cultureInfo pt-BR
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.492
+			          }
+			        },
+			        {
+			          "Rank": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -6689,6 +6729,16 @@ cultureInfo pt-BR
 			            },
 			            "Weight": 0.739
 			          }
+			        },
+			        {
+			          "ABC": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -7136,12 +7186,6 @@ cultureInfo pt-BR
 			        {
 			          "average lead time variance": {
 			            "State": "Generated"
-			          }
-			        },
-			        {
-			          "variance": {
-			            "State": "Generated",
-			            "Weight": 0.97
 			          }
 			        },
 			        {
@@ -7755,6 +7799,16 @@ cultureInfo pt-BR
 			            },
 			            "Weight": 0.757
 			          }
+			        },
+			        {
+			          "OTD %": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
 			        }
 			      ]
 			    },
@@ -7912,6 +7966,16 @@ cultureInfo pt-BR
 			              "Agent": "Thesaurus"
 			            },
 			            "Weight": 0.475
+			          }
+			        },
+			        {
+			          "Average Delay": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
 			          }
 			        }
 			      ]
@@ -9068,6 +9132,98 @@ cultureInfo pt-BR
 			    }
 			  },
 			  "Relationships": {
+			    "f_compra_has_d_item": {
+			      "Binding": {
+			        "ConceptualEntity": "fCompras"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_compra": {
+			          "Target": {
+			            "Entity": "f_compra"
+			          }
+			        },
+			        "d_item": {
+			          "Target": {
+			            "Entity": "d_item"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_compra"
+			            },
+			            "Object": {
+			              "Role": "d_item"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_compras_have_d_items"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_item"
+			            },
+			            "Object": {
+			              "Role": "f_compra"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_items_have_f_compras"
+			        }
+			      ]
+			    },
+			    "f_compra_has_d_fornecedor": {
+			      "Binding": {
+			        "ConceptualEntity": "fCompras"
+			      },
+			      "State": "Generated",
+			      "Roles": {
+			        "f_compra": {
+			          "Target": {
+			            "Entity": "f_compra"
+			          }
+			        },
+			        "d_fornecedor": {
+			          "Target": {
+			            "Entity": "d_fornecedor"
+			          }
+			        }
+			      },
+			      "Phrasings": [
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "f_compra"
+			            },
+			            "Object": {
+			              "Role": "d_fornecedor"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "f_compras_have_d_fornecedors"
+			        },
+			        {
+			          "Attribute": {
+			            "Subject": {
+			              "Role": "d_fornecedor"
+			            },
+			            "Object": {
+			              "Role": "f_compra"
+			            }
+			          },
+			          "State": "Generated",
+			          "Weight": 0.99,
+			          "ID": "d_fornecedors_have_f_compras"
+			        }
+			      ]
+			    },
 			    "f_compra_has_entity__medida_spend_YTD_variance": {
 			      "Binding": {
 			        "ConceptualEntity": "fCompras"
@@ -13145,98 +13301,6 @@ cultureInfo pt-BR
 			          "State": "Generated",
 			          "Weight": 0.99,
 			          "ID": "f_compras_have_pedido_ID"
-			        }
-			      ]
-			    },
-			    "f_compra_has_d_fornecedor": {
-			      "Binding": {
-			        "ConceptualEntity": "fCompras"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_compra": {
-			          "Target": {
-			            "Entity": "f_compra"
-			          }
-			        },
-			        "d_fornecedor": {
-			          "Target": {
-			            "Entity": "d_fornecedor"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_compra"
-			            },
-			            "Object": {
-			              "Role": "d_fornecedor"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_compras_have_d_fornecedors"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_fornecedor"
-			            },
-			            "Object": {
-			              "Role": "f_compra"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_fornecedors_have_f_compras"
-			        }
-			      ]
-			    },
-			    "f_compra_has_d_item": {
-			      "Binding": {
-			        "ConceptualEntity": "fCompras"
-			      },
-			      "State": "Generated",
-			      "Roles": {
-			        "f_compra": {
-			          "Target": {
-			            "Entity": "f_compra"
-			          }
-			        },
-			        "d_item": {
-			          "Target": {
-			            "Entity": "d_item"
-			          }
-			        }
-			      },
-			      "Phrasings": [
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "f_compra"
-			            },
-			            "Object": {
-			              "Role": "d_item"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "f_compras_have_d_items"
-			        },
-			        {
-			          "Attribute": {
-			            "Subject": {
-			              "Role": "d_item"
-			            },
-			            "Object": {
-			              "Role": "f_compra"
-			            }
-			          },
-			          "State": "Generated",
-			          "Weight": 0.99,
-			          "ID": "d_items_have_f_compras"
 			        }
 			      ]
 			    },

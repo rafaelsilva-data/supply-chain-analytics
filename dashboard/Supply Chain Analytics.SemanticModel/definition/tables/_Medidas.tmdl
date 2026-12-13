@@ -1176,6 +1176,18 @@ table _Medidas
 
 		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
 
+	measure 'Supplier ABC Color' =
+			
+			SWITCH(
+			    [Supplier ABC Class],
+			    "A", "#A78BFA",
+			    "B", "#60A5FA",
+			    "C", "#94A3B8",
+			    "#CBD5E1"
+			)
+		displayFolder: 03 - Supplier Performance
+		lineageTag: 418fe1c0-a88d-409a-be4e-7b445c4727c8
+
 	column Auxiliar
 		isHidden
 		formatString: 0
